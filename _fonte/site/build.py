@@ -22,7 +22,6 @@ EBOOKS = [  # título, detalhe, banca, link
     ("Quebrando a Banca · Matemática Básica", "Questões de matemática básica comentadas", "IDECAN", "https://hotmart.com/pt-br/marketplace/produtos/quebrando-a-banca-idecan-matematica-basica/G101803984M"),
 ]
 SIMS = [  # título, cargo/detalhe, banca, link, destaque
-    ("PRODERJ 2026", "Assistente Administrativo", "IBDO", "https://go.hotmart.com/W104324926I", True),
 ]
 e = html.escape
 
@@ -354,7 +353,7 @@ def concursos():
 <section style="padding-top:clamp(36px,5vw,56px)">
   <div class="wrap stack" style="gap:26px">
     <div class="stack" style="gap:10px"><span class="eyebrow">Filtrar por banca</span><div class="filters" role="group" aria-label="Filtrar por banca">{chips}</div></div>
-    <div class="stack" id="simulados"><h2>Simulados</h2><div class="cards">{sims}</div><p class="empty" hidden>Nenhum simulado desta banca por enquanto.</p></div>
+    <div class="stack" id="simulados"><h2>Simulados</h2><div class="cards">{sims}</div><p class="empty"{' hidden' if SIMS else ''}>{'Nenhum simulado desta banca por enquanto.' if SIMS else f'Nenhum simulado à venda no momento. <a href="#pedir">Peça o do seu concurso</a> ou entre no <a href="{TG}" target="_blank" rel="noopener">Telegram</a> para ser avisado do próximo.'}</p></div>
     <div class="stack" id="ebooks"><h2>E-books de questões comentadas</h2><p class="lead">Soluções passo a passo, com o meu jeito de explicar.</p><div class="cards">{ebs}</div><p class="empty" hidden>Nenhum e-book desta banca por enquanto.</p></div>
     <div class="ask" id="pedir">
       <div class="stack" style="gap:10px">
