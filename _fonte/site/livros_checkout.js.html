@@ -20,6 +20,10 @@
     var liq=sub-desc-dq, fr=(n&&liq<FG)?FRETE:0;
     return{sub:sub,desc:desc,cd:cd,pct:pct,dq:dq,liq:liq,fr:fr,tot:liq+fr,n:n};
   }
+  // livros vendidos só em combo: ficam no pedido apenas com o combo completo
+  function fixCombos(){C.forEach(function(cb){var sc=cb.itens.filter(function(k){return D[k]&&D[k].sc;});if(!sc.length)return;
+    var all=cb.itens.every(function(k){return sel[k];}); if(!all)cb.itens.forEach(function(k){if(D[k].sc)delete sel[k];});});}
+  fixCombos();
   function syncButtons(){[].forEach.call(document.querySelectorAll('.add'),function(b){var on=!!sel[b.getAttribute('data-k')];
     b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'✓ No pedido':(b.classList.contains('big')?'+ Adicionar ao pedido':'+ Pedido');});}
   function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
@@ -53,7 +57,7 @@
       co.itens.forEach(function(k){if(D[k].q>0&&!sel[k])sel[k]=1;}); render(); cb.textContent='✓ Combo no pedido'; return;}
   });
   $('co-items').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var k=b.getAttribute('data-k');
-    if(b.classList.contains('rm'))delete sel[k];else{var n=sel[k]+parseInt(b.getAttribute('data-d'),10);if(n<1)delete sel[k];else sel[k]=Math.min(n,D[k].q);}render();});
+    if(b.classList.contains('rm')){delete sel[k];if(D[k].sc)fixCombos();}else{var n=sel[k]+parseInt(b.getAttribute('data-d'),10);if(n<1)delete sel[k];else sel[k]=Math.min(n,D[k].q);}render();});
   $('cclear').addEventListener('click',function(){sel={};render();});
   var panel=$('checkout');
   function openCo(){panel.hidden=false;document.body.classList.add('co-open');$('co-close').focus();}
@@ -65,7 +69,7 @@
   var lt=totals(LOTE), lbox=$('lote-box');
   if($('lote-tot')){$('lote-n').textContent=lt.n; $('lote-tot').textContent=brl(lt.tot);
     $('lote-sub').textContent='(em vez de '+brl(lt.sub)+' somando os preços individuais)';}
-  if(lbox){
+  if(lbox&&$('lote-open')){
     var lu=$('lote-items');
     Object.keys(LOTE).sort(function(a,b){return D[a].t.localeCompare(D[b].t,'pt');}).forEach(function(k){var d=D[k],li=document.createElement('li');
       li.innerHTML='<span class="it"><span>'+esc(d.t)+'</span><small>'+esc(d.a)+(LOTE[k]>1?' · '+LOTE[k]+' exemplares':'')+'</small></span><span class="lp">'+brl(c(d.p)*LOTE[k])+'</span>';lu.appendChild(li);});

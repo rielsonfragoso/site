@@ -160,3 +160,5 @@ label .co-hint{display:block;font-family:var(--body);font-weight:400;font-size:.
 .pq-tipo{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px}
 .pq-tipo legend{font:600 .9rem var(--display);margin-bottom:6px}
 #pq-form .pq-tipo label,#pq-form label.ck{flex-direction:row;align-items:center;gap:8px;font:400 .98rem var(--body)}
+
+.add.combo-only{text-decoration:none;display:inline-flex;align-items:center;background:var(--yellow-soft);color:var(--ink);border-color:var(--yellow)}

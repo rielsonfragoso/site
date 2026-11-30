@@ -15,12 +15,12 @@ def _medidas(m):
     return tuple(v)
 
 def B(titulo, autor, preco, qtd, cat, foto, vendido=False, idioma="Português", editora="", cond="", desc="", video="", video_t=0, slug="",
-      medidas="", peso=0):
+      medidas="", peso=0, so_combo=False):
     """medidas: 'A x L x C' em cm (altura = grossura do miolo; largura e comprimento como na foto de referência).
     peso: em gramas."""
     return dict(titulo=titulo, autor=autor, preco=float(preco), qtd=qtd, cat=cat, foto=foto, vendido=vendido,
                 idioma=idioma, editora=editora, cond=cond, desc=desc, video=video, video_t=video_t, slug=slug,
-                medidas=_medidas(medidas), peso=int(peso))
+                medidas=_medidas(medidas), peso=int(peso), so_combo=so_combo)
 
 CIENCIA = "Ciência, Física e Grandes Pensadores"
 LIT = "Literatura e Clássicos"
@@ -74,11 +74,15 @@ LIVROS = [
     B("Noites Brancas e A Árvore de Natal na Casa do Cristo", "Fiódor Dostoiévski", 9.90, 1, LIT, "dostoievski-noites-brancas",
       editora="Ediouro", desc="Duas narrativas curtas de Dostoiévski em edição de bolso: o romance sentimental de um sonhador solitário em São Petersburgo e um conto de Natal.",
       medidas="0,5 x 10 x 15,5", peso=60, video="https://youtube.com/shorts/Fgo5MXB3cgQ", video_t=122),
-    B("Sonho de uma Noite de Verão", "William Shakespeare", 19.90, 1, LIT, "sonho-noite-verao",
+    B("Sonho de uma Noite de Verão · texto integral (Saraiva de Bolso)", "William Shakespeare", 12.90, 1, LIT, "shakespeare-sonho-saraiva",
+      editora="Saraiva de Bolso · Nova Fronteira", slug="shakespeare-sonho-de-uma-noite-de-verao-saraiva-de-bolso",
+      cond="capa em bom estado, com leve desgaste no canto superior direito",
+      desc="Edição de bolso com o texto integral da comédia de Shakespeare. Outra edição, diferente da L&PM Pocket do Combo Shakespeare."),
+    B("Sonho de uma Noite de Verão", "William Shakespeare", 12.90, 1, LIT, "sonho-noite-verao",
       editora="L&PM Pocket · tradução de Beatriz Viégas-Faria", slug="shakespeare-sonho-de-uma-noite-de-verao", medidas="1 x 10 x 17", peso=90, video="https://youtube.com/shorts/Fgo5MXB3cgQ", video_t=107),
-    B("Hamlet", "William Shakespeare", 19.90, 1, LIT, "hamlet",
+    B("Hamlet", "William Shakespeare", 12.90, 1, LIT, "hamlet",
       editora="L&PM Pocket · tradução de Millôr Fernandes", slug="shakespeare-hamlet", medidas="1 x 10 x 17", peso=100, video="https://youtube.com/shorts/Fgo5MXB3cgQ", video_t=70),
-    B("O Rei Lear", "William Shakespeare", 19.90, 1, LIT, "rei-lear",
+    B("O Rei Lear", "William Shakespeare", 12.90, 1, LIT, "rei-lear",
       editora="L&PM Pocket · tradução de Millôr Fernandes", slug="shakespeare-o-rei-lear", medidas="1 x 10 x 17", peso=100, video="https://youtube.com/shorts/Fgo5MXB3cgQ", video_t=92),
 
     # ---------- Finanças e Negócios ----------
@@ -111,13 +115,13 @@ LIVROS = [
     B("Matemática · 3ª Série Ginasial", "Ary Quintella", 26.90, 1, "Coleções clássicas", "quintella-3-ginasial", editora="Companhia Editora Nacional", medidas="2 x 14 x 19", peso=275, video="https://youtube.com/shorts/PI5xZFbugYg", video_t=84),
     B("Matemática · 4ª Série Ginasial", "Ary Quintella", 26.90, 1, "Coleções clássicas", "quintella-4-ginasial", editora="Companhia Editora Nacional", medidas="2,5 x 13,5 x 19", peso=330, video="https://youtube.com/shorts/PI5xZFbugYg", video_t=42),
     B("Pitágoras · Matemática II, Livro I: Geometria Plana (1ª parte)", "Coleção Pitágoras", 14.90, 1, "Coleções clássicas", "pitagoras-mat2-livro1", medidas="1 x 16 x 23", peso=180),
-    B("Matemática · Box Moderna Plus Vol. 1 (completo)", "Manoel Paiva", 29.90, 1, "Ensino médio", "paiva-box-1", editora="Moderna", medidas="4 x 21 x 28", peso=2030),
-    B("Matemática · Box Moderna Plus Vol. 2 (incompleto)", "Manoel Paiva", 19.90, 1, "Ensino médio", "paiva-box-2", editora="Moderna", medidas="4 x 21 x 28", peso=1000),
-    B("Matemática · Box Moderna Plus Vol. 3 (completo)", "Manoel Paiva", 29.90, 1, "Ensino médio", "paiva-box-3", editora="Moderna", medidas="4 x 21 x 28", peso=1710),
+    B("Matemática · Box Moderna Plus Vol. 1 (completo)", "Manoel Paiva", 29.90, 1, "Ensino médio", "paiva-box-1", editora="Moderna", medidas="4 x 21 x 28", peso=2030, so_combo=True),
+    B("Matemática · Box Moderna Plus Vol. 2 (incompleto)", "Manoel Paiva", 19.90, 1, "Ensino médio", "paiva-box-2", editora="Moderna", medidas="4 x 21 x 28", peso=1000, so_combo=True),
+    B("Matemática · Box Moderna Plus Vol. 3 (completo)", "Manoel Paiva", 29.90, 1, "Ensino médio", "paiva-box-3", editora="Moderna", medidas="4 x 21 x 28", peso=1710, so_combo=True),
     B("Minimanual Compacto de Matemática · Ensino Médio", "Editora Rideel", 22.90, 1, "Ensino médio", "minimanual-rideel", editora="Rideel", medidas="3 x 12 x 17", peso=355),
-    B("Novo Praticando Matemática · Vol. 2", "Álvaro Andrini e Maria José Vasconcellos", 19.90, 1, "Ensino fundamental", "praticando", editora="Editora do Brasil", medidas="1,5 x 21,5 x 27", peso=580),
-    B("Novo Praticando Matemática · Vol. 3", "Álvaro Andrini e Maria José Vasconcellos", 19.90, 1, "Ensino fundamental", "praticando", editora="Editora do Brasil", medidas="1,5 x 21,5 x 27", peso=570),
-    B("Novo Praticando Matemática · Vol. 4", "Álvaro Andrini e Maria José Vasconcellos", 19.90, 1, "Ensino fundamental", "praticando", editora="Editora do Brasil", medidas="1,5 x 21,5 x 27", peso=650),
+    B("Novo Praticando Matemática · Vol. 2", "Álvaro Andrini e Maria José Vasconcellos", 19.90, 1, "Ensino fundamental", "praticando", editora="Editora do Brasil", medidas="1,5 x 21,5 x 27", peso=580, so_combo=True),
+    B("Novo Praticando Matemática · Vol. 3", "Álvaro Andrini e Maria José Vasconcellos", 19.90, 1, "Ensino fundamental", "praticando", editora="Editora do Brasil", medidas="1,5 x 21,5 x 27", peso=570, so_combo=True),
+    B("Novo Praticando Matemática · Vol. 4", "Álvaro Andrini e Maria José Vasconcellos", 19.90, 1, "Ensino fundamental", "praticando", editora="Editora do Brasil", medidas="1,5 x 21,5 x 27", peso=650, so_combo=True),
     B("Vivendo a Matemática · A Numeração Indo-Arábica", "Luiz Márcio Imenes", 14.90, 1, "Ensino fundamental", "imenes", editora="Scipione", medidas="0,5 x 13 x 20", peso=65),
     B("Experiências de Ciências para o Ensino Fundamental", "Alberto Gaspar", 18.90, 1, "Ensino fundamental", "gaspar", editora="Ática", medidas="2 x 21,5 x 26", peso=610),
     B("Matemática para Concursos", "Flávio Alcântara", 19.90, 1, "Concursos", "alcantara-concursos", editora="Método · teoria e questões comentadas", medidas="2 x 16 x 23", peso=495, vendido=True),
@@ -136,20 +140,16 @@ LIVROS = [
 CATS = [CIENCIA, LIT, FIN, "Ensino fundamental", "Ensino médio", "Coleções clássicas", "Concursos", "Graduação", "Financeira e Estatística", "Física", "Outros"]
 
 # Combo: livros vendidos juntos com desconto. O desconto vale também quando os itens são adicionados um a um.
-COMBOS = [dict(id="shakespeare", nome="Combo Shakespeare", foto="shakespeare-trio", preco=49.90,
+COMBOS = [dict(id="shakespeare", nome="Combo Shakespeare", foto="shakespeare-trio", preco=29.70,
                itens=["shakespeare-sonho-de-uma-noite-de-verao", "shakespeare-hamlet", "shakespeare-o-rei-lear"],
-               desc="Sonho de uma Noite de Verão, Hamlet e O Rei Lear (L&PM Pocket). Separados saem R$ 59,70.", video="https://youtube.com/shorts/Fgo5MXB3cgQ",
+               desc="Sonho de uma Noite de Verão, Hamlet e O Rei Lear (L&PM Pocket): R$ 9,90 cada no combo. Separados saem R$ 38,70.", video="https://youtube.com/shorts/Fgo5MXB3cgQ",
                alt="Os três livros de Shakespeare do combo"),
-          dict(id="paiva", nome="Combo Moderna Plus (Manoel Paiva)", foto="paiva", preco=70.90,
+          dict(id="paiva-praticando", nome="Combo Moderna Plus + Novo Praticando", foto="paiva-praticando", preco=59.90,
                itens=["matematica-box-moderna-plus-vol-1-completo-paiva", "matematica-box-moderna-plus-vol-2-incompleto-paiva",
-                      "matematica-box-moderna-plus-vol-3-completo-paiva"],
-               desc="Os 3 boxes Matemática Moderna Plus de Manoel Paiva, para o ensino médio (o Vol. 2 está incompleto). Separados saem R$ 79,70.",
-               video="", alt="Os três boxes Moderna Plus de Manoel Paiva"),
-          dict(id="praticando", nome="Combo Novo Praticando Matemática", foto="praticando", preco=52.90,
-               itens=["novo-praticando-matematica-vol-2-andrini", "novo-praticando-matematica-vol-3-andrini",
-                      "novo-praticando-matematica-vol-4-andrini"],
-               desc="Os volumes 2, 3 e 4 do Novo Praticando Matemática, para o ensino fundamental. Separados saem R$ 59,70.",
-               video="", alt="Os volumes 2, 3 e 4 do Novo Praticando Matemática"),
+                      "matematica-box-moderna-plus-vol-3-completo-paiva", "novo-praticando-matematica-vol-2-andrini",
+                      "novo-praticando-matematica-vol-3-andrini", "novo-praticando-matematica-vol-4-andrini"],
+               desc="Vendidos só juntos: os 3 boxes Matemática Moderna Plus de Manoel Paiva (ensino médio; o Vol. 2 está incompleto) e os volumes 2, 3 e 4 do Novo Praticando Matemática (ensino fundamental). 6 livros por R$ 59,90.",
+               video="", alt="Boxes Moderna Plus de Manoel Paiva e livros Novo Praticando Matemática"),
           dict(id="thomas", nome="Combo Cálculo Thomas", foto="thomas", preco=49.90,
                itens=["calculo-volume-1-thomas", "calculo-volume-2-thomas", "calculo-volume-3-thomas"],
                desc="Os 3 volumes de Cálculo de George B. Thomas Jr., coleção completa para a graduação. Separados saem R$ 59,70.",

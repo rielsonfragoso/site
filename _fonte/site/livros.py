@@ -63,7 +63,8 @@ def card(b, i):
     tag = '<span class="soldtag">Vendido</span>' if sold else ""
     lang = f'<span class="lang">{e(b["idioma"])}</span>' if b["idioma"] != "Português" else ""
     qtxt = f'{b["qtd"]} disponíveis' if b["qtd"] > 1 and not sold else ("" if sold else "1 disponível")
-    act = "" if sold else f'<button type="button" class="add" aria-pressed="false" data-k="{b["slug"]}">+ Pedido</button>'
+    if b.get("so_combo") and not sold: qtxt = "vendido só no combo"
+    act = "" if sold else (f'<a class="add combo-only" href="/livros/#combos">Só no combo</a>' if b.get("so_combo") else f'<button type="button" class="add" aria-pressed="false" data-k="{b["slug"]}">+ Pedido</button>')
     busca = e(unicodedata.normalize("NFKD", (b["titulo"] + " " + b["autor"]).lower()).encode("ascii", "ignore").decode())
     return (f'<article class="book{" sold" if sold else ""}" data-cat="{e(b["cat"])}" data-lang="{e(b["idioma"])}" data-q="{busca}">'
             f'<a class="ph" href="/livros/{b["slug"]}/">{tag}{lang}<img src="/livros/img/thumb/{b["foto"]}.webp" alt="Foto do exemplar de {e(b["titulo"])}, de {e(b["autor"])}" loading="lazy" decoding="async" width="480" height="640"></a>'
@@ -88,7 +89,7 @@ def combo_card(c):
 
 def dados_js():
     d = {b["slug"]: {"t": b["titulo"], "a": b["autor"], "p": b["preco"], "q": b["qtd"] if disp(b) else 0,
-                     "m": list(b["medidas"]) if b["medidas"] else None, "g": b["peso"] or None} for b in LIVROS}
+                     "m": list(b["medidas"]) if b["medidas"] else None, "g": b["peso"] or None, "sc": 1 if b.get("so_combo") else 0} for b in LIVROS}
     c = [{"id": x["id"], "nome": x["nome"], "p": x["preco"], "itens": x["itens"]} for x in COMBOS]
     return json.dumps({"livros": d, "combos": c}, ensure_ascii=False).replace("</", "<\\/")
 
@@ -251,8 +252,9 @@ def product_page(b, head, nav, foot):
     rows.append(("Disponibilidade", "vendido (indisponível)" if sold else f"{b['qtd']} exemplar{'es' if b['qtd'] > 1 else ''}"))
     dl = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in rows)
     act = ('<span class="soldtag" style="position:static">Vendido</span>' if sold else
-           f'<button type="button" class="btn add big" aria-pressed="false" data-k="{b["slug"]}">+ Adicionar ao pedido</button>')
-    combotxt = (f'<p class="combo-note">Faz parte do <b>{e(combo["nome"])}</b>: os {len(combo["itens"])} por {preco(combo["preco"])}. '
+           (f'<a class="btn big" href="/livros/#combos">Vendido só no combo · ver combo</a>' if b.get("so_combo") else
+            f'<button type="button" class="btn add big" aria-pressed="false" data-k="{b["slug"]}">+ Adicionar ao pedido</button>'))
+    combotxt = (f'<p class="combo-note">{"Vendido só junto, no" if b.get("so_combo") else "Faz parte do"} <b>{e(combo["nome"])}</b>: os {len(combo["itens"])} por {preco(combo["preco"])}. '
                 f'<a href="/livros/#combos">Ver o combo</a></p>' if combo else "")
     return head(f"{b['titulo']} – {b['autor']} (usado) | Livros Rielson Fragoso",
                 (b["desc"] or f"{b['titulo']}, de {b['autor']}. Livro usado") + f" Preço: {preco(b['preco'])}. Frete fixo R$ 20, grátis a partir de R$ 100.",
