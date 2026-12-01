@@ -5,10 +5,10 @@ PATH = "/gcm-angra/"
 YT = "https://www.youtube.com/@AcademiaMatem%C3%A1ticarj"
 # links de checkout da Hotmart (preenchidos depois de criar os produtos)
 CK = {
-    'A': "",      # Simulado A · R$ 11,90
-    'B': "",      # Simulado B · R$ 11,90
-    'AB': "",     # Combo A + B · R$ 17,90
-    'ABE': "",    # Combo A + B + e-book · R$ 21,90
+    'A': "https://pay.hotmart.com/H108745195L?off=ofit00df",      # Simulado A · R$ 11,90
+    'B': "https://pay.hotmart.com/K108745222I?off=2kht0t73",      # Simulado B · R$ 11,90
+    'AB': "https://pay.hotmart.com/W108745252N?off=u1fwo5zt",     # Combo A + B · R$ 17,90
+    'ABE': "https://pay.hotmart.com/W108745263C?off=b9zkei0b",    # Combo A + B + e-book · R$ 21,90
 }
 EBOOK = "/quebrando-a-banca-idib/"
 
