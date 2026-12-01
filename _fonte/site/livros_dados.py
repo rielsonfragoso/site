@@ -124,7 +124,7 @@ LIVROS = [
     B("Fundamentos de Matemática Elementar 5 · Combinatória e Probabilidade", "Samuel Hazzan", 31.90, 1, "Coleções clássicas", "fme-antigos", True, editora="Edição antiga (anos 80)", slug="fme-5-anos-80"),
     B("Curso de Álgebra · para candidatos à Escola Militar e à Escola de Aeronáutica", "Cel. Sinésio de Farias", 49.90, 1, "Coleções clássicas", "sinesio-algebra",
       editora="Editora Globo", medidas="5,5 x 16,5 x 24", peso=1480,
-      cond="raridade; edição antiga em capa dura com lombada de tecido, com manchas e desgaste na lombada e nas bordas da capa",
+      cond="raridade; edição antiga em capa dura com lombada de tecido, com manchas e desgaste na lombada e nas bordas da capa; páginas amareladas pelo tempo, com algumas manchas, mas inteiras e legíveis",
       desc="Raridade: o clássico Curso de Álgebra do Coronel Sinésio de Farias, engenheiro militar, usado por gerações de candidatos às escolas militares."),
     B("Matemática · Segundo Ano Colegial", "Ary Quintella", 26.90, 1, "Coleções clássicas", "quintella-2-colegial", editora="Companhia Editora Nacional", medidas="2 x 14 x 19", peso=323, video="https://youtube.com/shorts/PI5xZFbugYg", video_t=144),
     B("Matemática · Terceiro Ano Colegial", "Ary Quintella", 26.90, 1, "Coleções clássicas", "quintella-3-colegial", editora="Companhia Editora Nacional", medidas="2 x 14 x 19", peso=240, video="https://youtube.com/shorts/PI5xZFbugYg", video_t=108),
