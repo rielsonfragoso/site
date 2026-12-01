@@ -1,0 +1,130 @@
+"""Corretor online dos simulados GCM Angra (/corretor/gcm-angra-a/ e -b/).
+Só contém o cartão-resposta e o gabarito codificado; as questões ficam no PDF do aluno."""
+import json, base64, html
+e = html.escape
+SIMS_JSON = "/home/claude/gcm/sims.json"
+NOMES = {'pt': 'Língua Portuguesa', 'rlm': 'Raciocínio Lógico-Matemático', 'adm': 'Noções de Direito Administrativo e Constitucional',
+         'info': 'Noções de Informática', 'esp': 'Conhecimentos Específicos'}
+YT = "https://www.youtube.com/@AcademiaMatem%C3%A1ticarj"
+
+CSS = '''
+.chero{padding-block:clamp(36px,6vw,64px)}
+.chero h1{color:var(--chalk);font-size:clamp(1.8rem,4.6vw,2.8rem)}
+.bar{position:sticky;top:58px;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.prog{font-family:var(--display);font-weight:600}
+.timer{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;display:flex;gap:8px;align-items:center}
+.timer button,.tool{font:600 .85rem var(--display);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.disc{margin-top:28px;padding:0}
+.disc h2{font-size:1.15rem;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.disc h2 small{font-family:var(--body);font-weight:400;color:var(--muted);font-size:.9rem}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 22px;margin-top:12px}
+.row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;border:1px solid transparent}
+.row .n{font-family:var(--display);font-weight:700;width:2.2em;text-align:right}
+.row button{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--navy);background:var(--surface);color:var(--ink);font:700 .9rem var(--display);cursor:pointer;padding:0}
+:root[data-theme="dark"] .row button{border-color:var(--chalk-dim)}
+.row button[aria-pressed="true"]{background:var(--navy);color:#fff}
+:root[data-theme="dark"] .row button[aria-pressed="true"]{background:var(--yellow);color:var(--on-yellow)}
+.row.ok{background:var(--green-soft);border-color:var(--green)}
+.row.bad{background:color-mix(in srgb,var(--red) 12%,transparent);border-color:var(--red)}
+.row.blank{border-color:var(--line)}
+.row button.right{outline:3px solid var(--green);outline-offset:1px}
+.row .tag{flex:0 0 auto;font-size:.75rem;font-weight:700;color:#8A4B00;background:#FFF1D0;border-radius:6px;padding:1px 6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 10px}
+.actions .btn{border:0;cursor:pointer;font-size:1rem}
+.res{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,28px);margin-top:14px;scroll-margin-top:120px}
+.res table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}
+.res th,.res td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.res td.c,.res th.c{text-align:center}
+.verdict{font-family:var(--display);font-weight:700;font-size:1.25rem;padding:12px 16px;border-radius:12px;margin-top:8px}
+.verdict.ok{background:var(--green-soft);color:var(--green)}
+.verdict.no{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.big{font-family:var(--display);font-size:2.4rem;font-weight:700;line-height:1}
+.note{font-size:.9rem;color:var(--muted)}
+@media (max-width:520px){.row button{width:32px;height:32px}.sheet{grid-template-columns:1fr}}
+'''
+
+
+def page(head, nav, FOOT, sim):
+    D = json.load(open(SIMS_JSON))[sim]
+    items = D['items']
+    key = ''.join(it['gab'] for it in items)
+    salt = 'amrj-gcm-' + sim
+    enc = base64.b64encode(bytes(ord(c) ^ ord(salt[i % len(salt)]) for i, c in enumerate(key))).decode()
+    meta = [{'n': it['n'], 'd': it['disc'], 'k': len(it['alts']), 'i': it['origem'] == 'inedita'} for it in items]
+    other = 'b' if sim == 'A' else 'a'
+    blocks = []
+    for d in ['pt', 'rlm', 'adm', 'info', 'esp']:
+        its = [it for it in items if it['disc'] == d]
+        rows = ''.join(
+            f'<div class="row" id="r{it["n"]}"><span class="n">{it["n"]:02d}</span>' +
+            ''.join(f'<button type="button" data-q="{it["n"]}" data-a="{L}" aria-pressed="false" aria-label="Questão {it["n"]}, alternativa {L}">{L}</button>' for L in 'ABCDE'[:len(it['alts'])]) +
+            ('<span class="tag">inédita</span>' if it['origem'] == 'inedita' else '') + '</div>' for it in its)
+        blocks.append(f'<section class="disc" aria-labelledby="h-{d}"><h2 id="h-{d}">{NOMES[d]} <small>questões {its[0]["n"]:02d} a {its[-1]["n"]:02d} · peso {its[0]["peso"]:.0f} {"ponto" if its[0]["peso"] == 1 else "pontos"} por acerto</small></h2><div class="sheet">{rows}</div></section>')
+    js = '''<script>
+(function(){
+var SIM="__SIM__", ENC="__ENC__", SALT="__SALT__", META=__META__;
+var NOMES={pt:"Língua Portuguesa",rlm:"Raciocínio Lógico-Matemático",adm:"Dir. Administrativo e Constitucional",info:"Informática",esp:"Conhecimentos Específicos"};
+var PESO={pt:1,rlm:1,adm:1,info:1,esp:2}, MIN={pt:1,rlm:1,adm:1,info:1,esp:2};
+var KEY="amrj-gcm-angra-"+SIM, ans={}, start=null, acc=0, tick=null;
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"{}");ans=s.ans||{};acc=s.acc||0;}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({ans:ans,acc:elapsed()}));}catch(e){}}
+function gab(){var b=atob(ENC),o="";for(var i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^SALT.charCodeAt(i%SALT.length));return o;}
+function paint(){document.querySelectorAll(".row button").forEach(function(b){b.setAttribute("aria-pressed",ans[b.dataset.q]===b.dataset.a?"true":"false");});
+ var n=Object.keys(ans).length;document.getElementById("prog").textContent=n+" de 60 marcadas";}
+document.querySelectorAll(".row button").forEach(function(b){b.addEventListener("click",function(){
+ var q=b.dataset.q; if(ans[q]===b.dataset.a) delete ans[q]; else ans[q]=b.dataset.a; save(); paint();});});
+function elapsed(){return acc+(start?Math.floor((Date.now()-start)/1000):0);}
+function fmt(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+":"+(m<10?"0":"")+m+":"+(x<10?"0":"")+x;}
+function show(){document.getElementById("clock").textContent=fmt(elapsed());}
+document.getElementById("tbtn").addEventListener("click",function(){
+ if(start){acc=elapsed();start=null;clearInterval(tick);this.textContent="Continuar";}
+ else{start=Date.now();tick=setInterval(show,1000);this.textContent="Pausar";}
+ save();show();});
+document.getElementById("clear").addEventListener("click",function(){
+ if(!window.confirm||confirm("Apagar todas as marcações deste simulado?")){ans={};acc=0;start=null;clearInterval(tick);
+ document.getElementById("tbtn").textContent="Iniciar";save();paint();show();document.getElementById("res").hidden=true;
+ document.querySelectorAll(".row").forEach(function(r){r.className="row";});document.querySelectorAll(".row button").forEach(function(b){b.classList.remove("right");});}});
+document.getElementById("fix").addEventListener("click",function(){
+ var g=gab(), por={}, tot=0, ac=0;
+ Object.keys(PESO).forEach(function(d){por[d]={q:0,a:0,p:0};});
+ META.forEach(function(m,i){var r=document.getElementById("r"+m.n),c=g[i],a=ans[m.n];por[m.d].q++;
+  r.className="row "+(!a?"blank":(a===c?"ok":"bad"));
+  r.querySelectorAll("button").forEach(function(b){b.classList.toggle("right",b.dataset.a===c);});
+  if(a===c){por[m.d].a++;por[m.d].p+=PESO[m.d];tot+=PESO[m.d];ac++;}});
+ var cg=["pt","rlm","adm","info"], okMin=true, rows="";
+ Object.keys(PESO).forEach(function(d){var p=por[d],ok=p.p>=MIN[d];if(!ok)okMin=false;
+  rows+="<tr><td>"+NOMES[d]+"</td><td class='c'>"+p.a+"/"+p.q+"</td><td class='c'>"+p.p+"</td><td class='c'>"+(ok?"✓":"✗ mín. "+MIN[d])+"</td></tr>";});
+ var aprov=tot>=40&&okMin;
+ var h="<p class='eyebrow'>Resultado · Simulado "+SIM+"</p><div style='display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin-top:8px'><div><div class='big'>"+tot+"<span style='font-size:1.1rem;color:var(--muted)'> / 80 pontos</span></div><div class='note'>"+ac+" acertos em 60 questões · tempo "+fmt(elapsed())+"</div></div></div>"+
+  "<div class='verdict "+(aprov?"ok":"no")+"'>"+(aprov?"Pelos critérios do edital, você seria aprovado(a) na prova objetiva.":"Pelos critérios do edital, você ainda não seria aprovado(a) na prova objetiva.")+"</div>"+
+  "<table><tr><th>Disciplina</th><th class='c'>Acertos</th><th class='c'>Pontos</th><th class='c'>Mínimo</th></tr>"+rows+"<tr><td><b>Total</b></td><td class='c'><b>"+ac+"/60</b></td><td class='c'><b>"+tot+"</b></td><td class='c'>"+(tot>=40?"✓":"✗ mín. 40")+"</td></tr></table>"+
+  "<p class='note' style='margin-top:12px'>Critérios do item 14.6 do edital: mínimo de 40 pontos (50%), de 1 ponto em cada disciplina de Conhecimentos Gerais e de 2 pontos em Conhecimentos Específicos. Na folha acima, verde é acerto, vermelho é erro e o contorno verde marca a alternativa correta.</p>";
+ var res=document.getElementById("res");res.innerHTML=h;res.hidden=false;res.scrollIntoView({behavior:"smooth"});});
+load();paint();show();
+})();
+</script>'''.replace('__SIM__', sim).replace('__ENC__', enc).replace('__SALT__', salt).replace('__META__', json.dumps(meta))
+    out = head(f"Corretor do Simulado {sim} · GCM Angra dos Reis (IDIB) | Rielson Fragoso",
+               f"Cartão-resposta com correção automática do Simulado {sim} da GCM Angra dos Reis, com os pesos do edital.",
+               f"/corretor/gcm-angra-{sim.lower()}/", extra_css=CSS)
+    out = out.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
+    return out + nav("/concursos/") + f'''
+<main>
+<section class="board chero"><div class="wrap stack" style="gap:12px">
+  <span class="eyebrow">Corretor online · Simulado {sim} · GCM Angra dos Reis · IDIB</span>
+  <h1>Marque suas respostas e corrija na hora</h1>
+  <p class="lead">Faça a prova pelo PDF e marque aqui cada resposta. As marcações ficam salvas neste aparelho e navegador. Ao terminar, toque em <b>Corrigir simulado</b>: a nota sai com os pesos do edital (1 ponto em Conhecimentos Gerais, 2 pontos em Específicos).</p>
+</div></section>
+<div class="bar"><div class="wrap"><span class="prog" id="prog" aria-live="polite">0 de 60 marcadas</span>
+<span class="timer">Cronômetro <span id="clock">0:00:00</span><button type="button" id="tbtn">Iniciar</button></span></div></div>
+<div class="wrap">
+{"".join(blocks)}
+<div class="actions"><button type="button" class="btn" id="fix">Corrigir simulado</button><button type="button" class="tool" id="clear">Apagar marcações</button></div>
+<div class="res" id="res" hidden aria-live="polite"></div>
+<div class="res" style="background:var(--yellow-soft);border-color:transparent">
+<p><b>Continue treinando.</b> O <a href="/gcm-angra/">Simulado {other.upper()} e o e-book Quebrando a Banca #1 · IDIB</a> seguem o mesmo padrão. No YouTube, a <a href="{YT}" target="_blank" rel="noopener">playlist Banca IDIB</a> resolve questões de matemática da banca.</p></div>
+<p class="note" style="margin:18px 0 40px">Este cartão-resposta é de uso exclusivo de quem comprou o simulado. As questões ficam no PDF recebido pela Hotmart.</p>
+</div>
+</main>
+{js}
+''' + FOOT
