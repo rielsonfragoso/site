@@ -22,9 +22,10 @@ CSS = '''
 .row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;border:1px solid transparent}
 .row .n{font-family:var(--display);font-weight:700;width:2.2em;text-align:right}
 .row button{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--navy);background:var(--surface);color:var(--ink);font:700 .9rem var(--display);cursor:pointer;padding:0}
+.row button:hover{border-color:var(--yellow)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .row button{border-color:var(--chalk-dim)}}
 :root[data-theme="dark"] .row button{border-color:var(--chalk-dim)}
-.row button[aria-pressed="true"]{background:var(--navy);color:#fff}
-:root[data-theme="dark"] .row button[aria-pressed="true"]{background:var(--yellow);color:var(--on-yellow)}
+.row button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:#1B2A4E;box-shadow:0 0 0 3px color-mix(in srgb,var(--yellow) 35%,transparent);transform:scale(1.06)}
 .row.ok{background:var(--green-soft);border-color:var(--green)}
 .row.bad{background:color-mix(in srgb,var(--red) 12%,transparent);border-color:var(--red)}
 .row.blank{border-color:var(--line)}
@@ -41,11 +42,17 @@ CSS = '''
 .verdict.no{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
 .big{font-family:var(--display);font-size:2.4rem;font-weight:700;line-height:1}
 .note{font-size:.9rem;color:var(--muted)}
+.rate{background:var(--surface);border:1.5px solid var(--yellow);border-radius:var(--r);padding:clamp(18px,3vw,28px);margin-top:18px}
+.stars{display:flex;gap:6px;margin:10px 0}
+.stars button{font-size:2rem;line-height:1;background:none;border:0;cursor:pointer;color:var(--line);padding:2px}
+.stars button.on{color:var(--yellow)}
+.rate textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:var(--bg);color:var(--ink)}
+.rate .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 @media (max-width:520px){.row button{width:32px;height:32px}.sheet{grid-template-columns:1fr}}
 '''
 
 
-def page(head, nav, FOOT, sim):
+def page(head, nav, FOOT, sim, WA_NUM="5521964446262", EMAIL="academiamatematica.rj@gmail.com"):
     D = json.load(open(SIMS_JSON))[sim]
     items = D['items']
     key = ''.join(it['gab'] for it in items)
@@ -100,10 +107,18 @@ document.getElementById("fix").addEventListener("click",function(){
   "<div class='verdict "+(aprov?"ok":"no")+"'>"+(aprov?"Pelos critérios do edital, você seria aprovado(a) na prova objetiva.":"Pelos critérios do edital, você ainda não seria aprovado(a) na prova objetiva.")+"</div>"+
   "<table><tr><th>Disciplina</th><th class='c'>Acertos</th><th class='c'>Pontos</th><th class='c'>Mínimo</th></tr>"+rows+"<tr><td><b>Total</b></td><td class='c'><b>"+ac+"/60</b></td><td class='c'><b>"+tot+"</b></td><td class='c'>"+(tot>=40?"✓":"✗ mín. 40")+"</td></tr></table>"+
   "<p class='note' style='margin-top:12px'>Critérios do item 14.6 do edital: mínimo de 40 pontos (50%), de 1 ponto em cada disciplina de Conhecimentos Gerais e de 2 pontos em Conhecimentos Específicos. Na folha acima, verde é acerto, vermelho é erro e o contorno verde marca a alternativa correta.</p>";
- var res=document.getElementById("res");res.innerHTML=h;res.hidden=false;res.scrollIntoView({behavior:"smooth"});});
+ h+="<p style='margin-top:14px'><a href='#avaliar'><b>Gostou? Avalie o simulado →</b></a></p>";var res=document.getElementById("res");res.innerHTML=h;res.hidden=false;rlinks();res.scrollIntoView({behavior:"smooth"});});
+
+var stars=0;function rmsg(){var r=document.getElementById("res"),nota=r.hidden?"":(" | Resultado: "+(r.querySelector(".big")?r.querySelector(".big").textContent.replace(/\\s+/g," "):""));
+ return "Avaliação do Simulado "+SIM+" · GCM Angra (IDIB)\\nNota: "+(stars?("★".repeat(stars)+" ("+stars+"/5)"):"sem nota")+nota+"\\n"+(document.getElementById("rtxt").value||"");}
+function rlinks(){var m=rmsg();document.getElementById("rwa").href="https://wa.me/__WA__?text="+encodeURIComponent(m);
+ document.getElementById("rmail").href="mailto:__EMAIL__?subject="+encodeURIComponent("Avaliação do Simulado "+SIM+" GCM Angra")+"&body="+encodeURIComponent(m);}
+document.querySelectorAll(".stars button").forEach(function(b){b.addEventListener("click",function(){stars=+b.dataset.s;
+ document.querySelectorAll(".stars button").forEach(function(x){x.classList.toggle("on",+x.dataset.s<=stars);x.setAttribute("aria-checked",+x.dataset.s===stars?"true":"false");});rlinks();});});
+document.getElementById("rtxt").addEventListener("input",rlinks);rlinks();
 load();paint();show();
 })();
-</script>'''.replace('__SIM__', sim).replace('__ENC__', enc).replace('__SALT__', salt).replace('__META__', json.dumps(meta))
+</script>'''.replace('__SIM__', sim).replace('__ENC__', enc).replace('__SALT__', salt).replace('__META__', json.dumps(meta)).replace('__WA__', WA_NUM).replace('__EMAIL__', EMAIL)
     out = head(f"Corretor do Simulado {sim} · GCM Angra dos Reis (IDIB) | Rielson Fragoso",
                f"Cartão-resposta com correção automática do Simulado {sim} da GCM Angra dos Reis, com os pesos do edital.",
                f"/corretor/gcm-angra-{sim.lower()}/", extra_css=CSS)
@@ -121,6 +136,12 @@ load();paint();show();
 {"".join(blocks)}
 <div class="actions"><button type="button" class="btn" id="fix">Corrigir simulado</button><button type="button" class="tool" id="clear">Apagar marcações</button></div>
 <div class="res" id="res" hidden aria-live="polite"></div>
+<section class="rate" id="avaliar" aria-labelledby="h-rate"><h2 id="h-rate" style="font-size:1.2rem">Avalie o Simulado {sim}</h2>
+<p class="note">Sua opinião me ajuda a melhorar os próximos simulados. Leva 30 segundos.</p>
+<div class="stars" role="radiogroup" aria-label="Nota de 1 a 5">{"".join(f'<button type="button" data-s="{i}" role="radio" aria-checked="false" aria-label="{i} estrela{"s" if i>1 else ""}">★</button>' for i in range(1,6))}</div>
+<label for="rtxt" class="note">O que achou? O que posso melhorar? (opcional)</label>
+<textarea id="rtxt" placeholder="Ex.: nível das questões, corretor, layout do PDF..."></textarea>
+<div class="acts"><a class="btn" id="rwa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><a class="btn line" id="rmail" href="#">Enviar por e-mail</a></div></section>
 <div class="res" style="background:var(--yellow-soft);border-color:transparent">
 <p><b>Continue treinando.</b> O <a href="/gcm-angra/">Simulado {other.upper()} e o e-book Quebrando a Banca #1 · IDIB</a> seguem o mesmo padrão. No YouTube, a <a href="{YT}" target="_blank" rel="noopener">playlist Banca IDIB</a> resolve questões de matemática da banca.</p></div>
 <p class="note" style="margin:18px 0 40px">Este cartão-resposta é de uso exclusivo de quem comprou o simulado. As questões ficam no PDF recebido pela Hotmart.</p>
