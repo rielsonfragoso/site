@@ -94,7 +94,7 @@ LIVROS = [
     B("Princípios de Administração Financeira", "Ross, Westerfield e Jordan", 11.90, 1, FIN, "ross-adm-financeira", editora="Atlas", medidas="2,5 x 21,5 x 28", peso=1030),
 
     # ---------- Catálogo anterior (preservado) ----------
-    B("Álgebra Linear e Geometria Analítica", "Antonio dos Santos Machado", 35.90, 1, "Graduação", "machado", medidas="1 x 15 x 21", peso=240),
+    B("Álgebra Linear e Geometria Analítica", "Antonio dos Santos Machado", 35.90, 0, "Graduação", "machado", medidas="1 x 15 x 21", peso=240, vendido=True),
     B("Cálculo · Volume 1 (tradução da 8ª edição)", "James Stewart", 59.90, 0, "Graduação", "stewart-8ed", vendido=True, editora="Cengage · tradução da 8ª edição norte-americana",
       slug="calculo-volume-1-8a-edicao-stewart", cond="excelente estado", medidas="3,5 x 21 x 27,5", peso=1460,
       desc="Edição mais recente do Cálculo do Stewart traduzida no Brasil (8ª edição norte-americana), com material de apoio on-line. O livro de Cálculo I mais adotado nas engenharias e nas exatas."),
@@ -111,9 +111,9 @@ LIVROS = [
       desc="Clássico de cálculo usado em cursos de exatas e engenharia: limites, derivadas, integrais e geometria analítica, com muitos exercícios.",
       medidas="4 x 22 x 28", peso=1130, video="https://youtube.com/shorts/UYsHKHS4F2k", video_t=45),
     B("Cálculo · Volume 1", "James Stewart", 49.90, 1, "Graduação", "stewart", editora="Cengage · tradução da 6ª edição", medidas="3,5 x 21 x 28", peso=1500, video="https://youtube.com/shorts/UYsHKHS4F2k", video_t=9),
-    B("Cálculo · Volume 1", "George B. Thomas Jr.", 19.90, 1, "Graduação", "thomas-vol1", medidas="3,5 x 16 x 23", peso=800, video="https://youtube.com/shorts/YmPUQ7VMII8", video_t=48),
-    B("Cálculo · Volume 2", "George B. Thomas Jr.", 19.90, 1, "Graduação", "thomas-vol2", medidas="2 x 14 x 20,5", peso=325, video="https://youtube.com/shorts/YmPUQ7VMII8", video_t=84),
-    B("Cálculo · Volume 3", "George B. Thomas Jr.", 19.90, 1, "Graduação", "thomas-vol3", medidas="2,5 x 14 x 21", peso=330, video="https://youtube.com/shorts/YmPUQ7VMII8", video_t=113),
+    B("Cálculo · Volume 1", "George B. Thomas Jr.", 19.90, 0, "Graduação", "thomas-vol1", medidas="3,5 x 16 x 23", peso=800, video="https://youtube.com/shorts/YmPUQ7VMII8", video_t=48, vendido=True),
+    B("Cálculo · Volume 2", "George B. Thomas Jr.", 19.90, 0, "Graduação", "thomas-vol2", medidas="2 x 14 x 20,5", peso=325, video="https://youtube.com/shorts/YmPUQ7VMII8", video_t=84, vendido=True),
+    B("Cálculo · Volume 3", "George B. Thomas Jr.", 19.90, 0, "Graduação", "thomas-vol3", medidas="2,5 x 14 x 21", peso=330, video="https://youtube.com/shorts/YmPUQ7VMII8", video_t=113, vendido=True),
     B("Matemática para os Cursos de Economia, Administração e Ciências Contábeis · Vol. 1", "Medeiros", 19.90, 1, "Graduação", "medeiros-vol1", editora="Atlas · 3ª edição", medidas="1,5 x 15 x 21", peso=370, video="https://youtube.com/shorts/YmPUQ7VMII8", video_t=1),
     B("Fundamentos de Matemática Elementar 1 · Conjuntos e Funções", "Iezzi e Murakami", 49.90, 1, "Ensino médio", "fme-novos", True, editora="Atual · edição recente"),
     B("Fundamentos de Matemática Elementar 2 · Logaritmos", "Iezzi, Dolce e Murakami", 49.90, 1, "Ensino médio", "fme-novos", True, editora="Atual · edição recente"),
@@ -162,8 +162,8 @@ LIVROS = [
     B("The Feynman Lectures on Physics · Vol. III: Quantum Mechanics", "Feynman, Leighton e Sands", 49.90, 1, "Física", "feynman-lectures", idioma="Inglês", editora="New Millennium Edition", medidas="1,5 x 21,5 x 27", peso=880, video="https://youtube.com/shorts/lyL1FVbah1k", video_t=69, vendido=True),
     B("Os Tópicos da Física 2 · Termologia, Ondas e Óptica", "Gualter, Newton e Helou Doca", 24.90, 1, "Física", "topicos-fisica", editora="Saraiva", vendido=True),
     B("Os Tópicos da Física 3 · Eletricidade", "Gualter, Newton e Helou Doca", 24.90, 1, "Física", "topicos-fisica", editora="Saraiva", vendido=True),
-    B("Física Básica · Volume Único", "Nicolau, Toledo e Ronaldo", 19.90, 1, "Física", "fisica-basica", editora="Atual", medidas="4 x 20 x 27,5", peso=1500),
-    B("La Gaceta de la Real Sociedad Matemática Española · Vol. 21, nº 3 (2018)", "Real Sociedad Matemática Española", 11.90, 1, "Outros", "gaceta", idioma="Espanhol", medidas="1 x 17 x 24", peso=434),
+    B("Física Básica · Volume Único", "Nicolau, Toledo e Ronaldo", 19.90, 0, "Física", "fisica-basica", vendido=True, editora="Atual", medidas="4 x 20 x 27,5", peso=1500),
+    B("La Gaceta de la Real Sociedad Matemática Española · Vol. 21, nº 3 (2018)", "Real Sociedad Matemática Española", 11.90, 0, "Outros", "gaceta", idioma="Espanhol", medidas="1 x 17 x 24", peso=434, vendido=True),
 ]
 
 CATS = [CIENCIA, LIT, FIN, "Ensino fundamental", "Ensino médio", "Coleções clássicas", "Concursos", "Graduação", "Financeira e Estatística", "Física", "Outros"]
