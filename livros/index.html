@@ -364,7 +364,7 @@ label .co-hint{display:block;font-family:var(--body);font-weight:400;font-size:.
       <div class="stack" style="gap:10px">
         <span class="eyebrow">Encomenda</span>
         <h2>Não achou o livro que procura? Me conta</h2>
-        <p>Diga qual livro você procura: um título específico, qualquer livro de um autor ou um volume de uma coleção, até numa edição específica. Eu procuro nas minhas fontes de livros usados e te aviso pelo WhatsApp se encontrar, com fotos e preço. <b>Sem compromisso:</b> você só decide depois de ver o exemplar.</p>
+        <p>Diga qual livro você procura: um título específico, qualquer livro de um autor ou um volume de uma coleção, até numa edição específica. Eu procuro nas minhas fontes de livros usados e, se encontrar, te aviso pelo contato que você deixar, com fotos e preço. <b>Sem compromisso:</b> você só decide depois de ver o exemplar.</p>
       </div>
       <form id="pq-form" novalidate>
         <fieldset class="pq-tipo"><legend>O que você procura? *</legend>
@@ -376,11 +376,13 @@ label .co-hint{display:block;font-family:var(--body);font-weight:400;font-size:.
         <div class="f2"><label>Editora / edição / ano<input name="edicao" maxlength="120" placeholder="ex.: Atual Editora, 8ª edição, 2004"></label><label>Precisa ser essa edição?<select name="exata"><option>Tanto faz a edição</option><option>Prefiro essa edição</option><option>Só serve essa edição</option></select></label></div>
         <label>Mais detalhes<textarea name="obs" rows="3" maxlength="600" placeholder="Volume, ISBN, estado aceitável (pode ter grifos?), outros livros que você procura…"></textarea></label>
         <div class="f2"><label>Quanto pretende pagar (até)<input name="preco" inputmode="decimal" maxlength="10" placeholder="opcional"></label><label>Seu nome *<input name="nome" autocomplete="name" maxlength="100"></label></div>
+        <label>WhatsApp ou e-mail para eu te avisar *<input name="contato" autocomplete="tel" maxlength="120" placeholder="(21) 99999-9999 ou seu@email.com"></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <label class="ck"><input type="checkbox" name="fotos"> Tenho foto da capa ou da edição para mostrar</label>
         <p class="co-msg" id="pq-msg" role="alert" hidden></p>
-        <button class="btn wabtn" type="submit">Enviar pelo WhatsApp</button>
-        <p class="co-note">A mensagem chega pronta no meu WhatsApp. Se tiver fotos, é só anexar na mesma conversa logo depois.</p>
-        <p class="co-done" id="pq-done" hidden>O WhatsApp não abriu? <a id="pq-go" href="#" target="_blank" rel="noopener">Toque aqui para abrir com a mensagem</a>.</p>
+        <button class="btn" type="submit">Enviar pedido de busca</button>
+        <p class="co-note">Seu pedido chega para mim por e-mail. Eu te respondo pelo contato que você informou.</p>
+        <p class="co-done" id="pq-done" hidden>Pedido enviado! Assim que eu encontrar o livro, te aviso com fotos e preço.</p>
       </form>
     </div>
   </div>
@@ -543,8 +545,8 @@ label .co-hint{display:block;font-family:var(--body);font-weight:400;font-size:.
     pq.addEventListener('submit',function(ev){ev.preventDefault();
       var f=pq,m=$('pq-msg'),tipo=f.querySelector('input[name=tipo]:checked').value,porAutor=tipo.indexOf('autor')>-1;
       var bad=null;
-      [porAutor?f.autor:f.titulo,f.nome].forEach(function(el){var ok=!!el.value.trim();el.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!bad)bad=el;});
-      if(bad){m.textContent=porAutor?'Preencha o autor e o seu nome.':'Preencha o título e o seu nome.';m.hidden=false;bad.focus();return;} m.hidden=true;
+      [porAutor?f.autor:f.titulo,f.nome,f.contato].forEach(function(el){var ok=!!el.value.trim();el.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!bad)bad=el;});
+      if(bad){m.textContent=bad===f.contato?'Informe um WhatsApp ou e-mail para eu te avisar.':(porAutor?'Preencha o autor e o seu nome.':'Preencha o título e o seu nome.');m.hidden=false;bad.focus();return;} m.hidden=true;
       var v=function(n){return f[n].value.trim();};
       var L=['*Procuro um livro · rielsonfragoso.com.br*','','Nome: '+v('nome'),'Tipo de busca: '+tipo];
       if(v('titulo'))L.push((tipo.indexOf('coleção')>-1?'Coleção/volume: ':'Título: ')+v('titulo'));
@@ -552,9 +554,19 @@ label .co-hint{display:block;font-family:var(--body);font-weight:400;font-size:.
       if(v('edicao'))L.push('Editora/edição/ano: '+v('edicao')+' ('+f.exata.value.toLowerCase()+')');
       if(v('preco'))L.push('Pretendo pagar até: R$ '+v('preco').replace(/^R\$\s*/i,''));
       if(v('obs'))L.push('Detalhes: '+v('obs'));
-      L.push('', f.fotos.checked?'Vou enviar fotos da capa/edição em seguida.':'Pode me avisar se encontrar?');
-      var url='https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'));
-      $('pq-go').href=url; $('pq-done').hidden=false; window.location.href=url;
+      L.push('Contato: '+v('contato'));
+      if(f._honey.value)return;
+      var data={_subject:'Procuro um livro: '+(v('titulo')||v('autor'))+' – '+v('nome'),_template:'table',_captcha:'false',
+        nome:v('nome'),contato:v('contato'),tipo_de_busca:tipo,titulo_ou_colecao:v('titulo')||'(não informado)',autor:v('autor')||'(não informado)',
+        editora_edicao_ano:v('edicao')?v('edicao')+' ('+f.exata.value.toLowerCase()+')':'(não informado)',pretende_pagar_ate:v('preco')?'R$ '+v('preco').replace(/^R\$\s*/i,''):'(não informado)',
+        detalhes:v('obs')||'(nenhum)',tem_fotos:f.fotos.checked?'sim (pedir por WhatsApp/e-mail)':'não',enviado_em:new Date().toLocaleString('pt-BR')};
+      if(/@/.test(v('contato')))data._replyto=v('contato');
+      var btn=pq.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
+      fetch('https://formsubmit.co/ajax/academiamatematica.rj@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)==='false')throw 0;});})
+        .then(function(){pq.reset();$('pq-done').hidden=false;})
+        .catch(function(){m.innerHTML='Não consegui enviar por aqui. <a href="https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'))+'" target="_blank" rel="noopener">Toque aqui para enviar pelo WhatsApp</a>.';m.hidden=false;})
+        .then(function(){btn.disabled=false;btn.textContent='Enviar pedido de busca';});
     });
   }
   // busca e filtros (só no catálogo)

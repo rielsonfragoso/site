@@ -404,8 +404,8 @@ label .co-hint{display:block;font-family:var(--body);font-weight:400;font-size:.
     pq.addEventListener('submit',function(ev){ev.preventDefault();
       var f=pq,m=$('pq-msg'),tipo=f.querySelector('input[name=tipo]:checked').value,porAutor=tipo.indexOf('autor')>-1;
       var bad=null;
-      [porAutor?f.autor:f.titulo,f.nome].forEach(function(el){var ok=!!el.value.trim();el.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!bad)bad=el;});
-      if(bad){m.textContent=porAutor?'Preencha o autor e o seu nome.':'Preencha o título e o seu nome.';m.hidden=false;bad.focus();return;} m.hidden=true;
+      [porAutor?f.autor:f.titulo,f.nome,f.contato].forEach(function(el){var ok=!!el.value.trim();el.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!bad)bad=el;});
+      if(bad){m.textContent=bad===f.contato?'Informe um WhatsApp ou e-mail para eu te avisar.':(porAutor?'Preencha o autor e o seu nome.':'Preencha o título e o seu nome.');m.hidden=false;bad.focus();return;} m.hidden=true;
       var v=function(n){return f[n].value.trim();};
       var L=['*Procuro um livro · rielsonfragoso.com.br*','','Nome: '+v('nome'),'Tipo de busca: '+tipo];
       if(v('titulo'))L.push((tipo.indexOf('coleção')>-1?'Coleção/volume: ':'Título: ')+v('titulo'));
@@ -413,9 +413,19 @@ label .co-hint{display:block;font-family:var(--body);font-weight:400;font-size:.
       if(v('edicao'))L.push('Editora/edição/ano: '+v('edicao')+' ('+f.exata.value.toLowerCase()+')');
       if(v('preco'))L.push('Pretendo pagar até: R$ '+v('preco').replace(/^R\$\s*/i,''));
       if(v('obs'))L.push('Detalhes: '+v('obs'));
-      L.push('', f.fotos.checked?'Vou enviar fotos da capa/edição em seguida.':'Pode me avisar se encontrar?');
-      var url='https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'));
-      $('pq-go').href=url; $('pq-done').hidden=false; window.location.href=url;
+      L.push('Contato: '+v('contato'));
+      if(f._honey.value)return;
+      var data={_subject:'Procuro um livro: '+(v('titulo')||v('autor'))+' – '+v('nome'),_template:'table',_captcha:'false',
+        nome:v('nome'),contato:v('contato'),tipo_de_busca:tipo,titulo_ou_colecao:v('titulo')||'(não informado)',autor:v('autor')||'(não informado)',
+        editora_edicao_ano:v('edicao')?v('edicao')+' ('+f.exata.value.toLowerCase()+')':'(não informado)',pretende_pagar_ate:v('preco')?'R$ '+v('preco').replace(/^R\$\s*/i,''):'(não informado)',
+        detalhes:v('obs')||'(nenhum)',tem_fotos:f.fotos.checked?'sim (pedir por WhatsApp/e-mail)':'não',enviado_em:new Date().toLocaleString('pt-BR')};
+      if(/@/.test(v('contato')))data._replyto=v('contato');
+      var btn=pq.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
+      fetch('https://formsubmit.co/ajax/academiamatematica.rj@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)==='false')throw 0;});})
+        .then(function(){pq.reset();$('pq-done').hidden=false;})
+        .catch(function(){m.innerHTML='Não consegui enviar por aqui. <a href="https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'))+'" target="_blank" rel="noopener">Toque aqui para enviar pelo WhatsApp</a>.';m.hidden=false;})
+        .then(function(){btn.disabled=false;btn.textContent='Enviar pedido de busca';});
     });
   }
   // busca e filtros (só no catálogo)
