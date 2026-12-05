@@ -72,7 +72,7 @@ def card(b, i):
             f'<p class="st">Usado{" · " + e(b["cond"]) if b["cond"] else ""}</p>'
             + (f'<a class="vlink" href="/livros/{b["slug"]}/#video">▶ Ver vídeo do exemplar</a>' if b["video"] else "")
             + (f'<a class="vlink yt" href="{yt_url(b)}" target="_blank" rel="noopener" aria-label="Ver no YouTube">YouTube ↗</a>' if b["video"] else "")
-            + f'<div class="row"><span class="pr">{preco(b["preco"])}<small>{qtxt}</small></span><span class="acts">{act}</span></div></div></article>')
+            + f'<div class="row"><span class="pr">{"Já vendido" if sold else preco(b["preco"])}<small>{qtxt}</small></span><span class="acts">{act}</span></div></div></article>')
 
 def combo_card(c):
     itens = {b["slug"]: b for b in LIVROS}
@@ -84,11 +84,11 @@ def combo_card(c):
     return (f'<div class="combo"><img src="/livros/img/thumb/{c["foto"]}.webp" alt="{e(c.get("alt", c["nome"]))}" loading="lazy" width="900" height="1200">'
             f'<div class="stack" style="gap:8px"><span class="eyebrow">Promoção</span><h3>{e(c["nome"])}: {n} livros por {preco(c["preco"])}</h3>'
             f'<p>{e(c["desc"])} Economia de {preco(soma - c["preco"])}.</p>'
-            f'<p class="note">O desconto também vale se você adicionar os {n} separadamente.</p><div class="row" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">{btn}'
+            + (f'<p class="note">Vendidos só juntos, neste combo.</p>' if all(itens[x].get("so_combo") for x in c["itens"]) else f'<p class="note">O desconto também vale se você adicionar os {n} separadamente.</p>') + f'<div class="row" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">{btn}'
             + (f'<a class="vlink" href="/livros/{c["itens"][0]}/#video">▶ Ver vídeo dos exemplares</a>' if c.get("video") else "") + '</div></div></div>')
 
 def dados_js():
-    d = {b["slug"]: {"t": b["titulo"], "a": b["autor"], "p": b["preco"], "q": b["qtd"] if disp(b) else 0,
+    d = {b["slug"]: {"t": b["titulo"], "a": b["autor"], "p": b["preco"] if disp(b) else 0, "q": b["qtd"] if disp(b) else 0,
                      "m": list(b["medidas"]) if b["medidas"] else None, "g": b["peso"] or None, "sc": 1 if b.get("so_combo") else 0} for b in LIVROS}
     c = [{"id": x["id"], "nome": x["nome"], "p": x["preco"], "itens": x["itens"]} for x in COMBOS]
     return json.dumps({"livros": d, "combos": c}, ensure_ascii=False).replace("</", "<\\/")
@@ -98,7 +98,7 @@ def checkout_html():
 
 def checkout_js():
     return (open(os.path.join(HERE, "livros_checkout.js.html")).read()
-            .replace("__DADOS__", dados_js()).replace("__FG__", str(FRETE_GRATIS)).replace("__FRETE__", str(FRETE)).replace("__WA__", WA_LIVROS))
+            .replace("__DADOS__", dados_js()).replace("__FG__", str(FRETE_GRATIS)).replace("__FRETE__", str(FRETE)).replace("__WA__", WA_LIVROS).replace("__PQ_ENDPOINT__", "https://formsubmit.co/ajax/academiamatematica.rj@gmail.com"))
 
 def page(head, nav, foot):
     n_disp = sum(1 for b in LIVROS if disp(b))
@@ -107,11 +107,12 @@ def page(head, nav, foot):
     langs = sorted({b["idioma"] for b in LIVROS}, key=lambda x: (x != "Português", x))
     lopts = '<option value="*">Todos os idiomas</option>' + "".join(f'<option>{e(l)}</option>' for l in langs)
     ordem = sorted(enumerate(LIVROS), key=lambda t: not disp(t[1]))   # vendidos vão para o fim da lista
-    destaque = "".join(card(b, i) for i, b in ordem if b["cat"] == CIENCIA)
-    todos = "".join(card(b, i) for i, b in ordem)
-    combos = "".join(combo_card(c) for c in COMBOS)
+    destaque = "".join(card(b, i) for i, b in ordem if b["cat"] == CIENCIA and not b.get("so_combo"))
+    todos = "".join(card(b, i) for i, b in ordem if not b.get("so_combo"))
+    livres = {b["slug"] for b in LIVROS if not b["vendido"] and b["qtd"] > 0}
+    combos = "".join(combo_card(c) for c in COMBOS if all(x in livres for x in c["itens"]))
     return head("Livros usados à venda · Ciência, Literatura e Matemática | Rielson Fragoso",
-                f"Livros usados com preços acessíveis: Heisenberg, Weinberg, Schrödinger, Hawking, Shakespeare, Feynman e livros de matemática. Fotos reais, frete fixo de R$ 20 e grátis a partir de R$ 100.",
+                f"Livros usados com preços acessíveis: Heisenberg, Weinberg, Schrödinger, Hawking, Shakespeare, Feynman e livros de matemática. Fotos reais, frete fixo de R$ 20 e grátis a partir de R$ 100 (pedidos até 2 kg).",
                 "/livros/", og="livros/img/capa.jpg", extra_css=CSS) + nav("/livros/") + f'''
 <main>
 <section class="board phero">
@@ -120,7 +121,7 @@ def page(head, nav, foot):
       <span class="eyebrow">Livros usados · Ilha do Governador, RJ</span>
       <h1>Livros usados, preços acessíveis e oportunidades de leitura</h1>
       <p class="lead">Os livros são usados e, por isso, custam menos do que exemplares novos. Todas as fotos são dos exemplares reais. Monte seu pedido, preencha os dados de envio e finalize pelo WhatsApp.</p>
-      <div class="facts"><span>{n_disp} títulos disponíveis</span><span>Frete fixo de R$ 20 para todo o Brasil</span><span>Frete grátis a partir de R$ 100</span><span>Envio em até 2 dias úteis após o pagamento</span><span>3 livros ou mais: 10% off</span><span>10 livros ou mais: 20% off</span></div>
+      <div class="facts"><span>{n_disp} títulos disponíveis</span><span>Frete fixo de R$ 20 para todo o Brasil</span><span>Frete grátis a partir de R$ 100 (até 2 kg)</span><span>Envio em até 2 dias úteis após o pagamento</span><span>3 livros ou mais: 10% off</span><span>10 livros ou mais: 20% off</span></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#catalogo">Montar meu pedido ↓</a><a class="btn line" href="#procuro">Procuro um livro</a></div>
     </div>
     <img src="/livros/img/capa.jpg" alt="Rielson ao lado de uma pilha de livros de matemática e física" width="1400" height="788">
@@ -188,7 +189,7 @@ def page(head, nav, foot):
       <div class="stack" style="gap:10px">
         <span class="eyebrow">Encomenda</span>
         <h2>Não achou o livro que procura? Me conta</h2>
-        <p>Diga qual livro você procura: um título específico, qualquer livro de um autor ou um volume de uma coleção, até numa edição específica. Eu procuro nas minhas fontes de livros usados e te aviso pelo WhatsApp se encontrar, com fotos e preço. <b>Sem compromisso:</b> você só decide depois de ver o exemplar.</p>
+        <p>Diga qual livro você procura: um título específico, qualquer livro de um autor ou um volume de uma coleção, até numa edição específica. Eu procuro nas minhas fontes de livros usados e, se encontrar, te aviso pelo contato que você deixar, com fotos e preço. <b>Sem compromisso:</b> você só decide depois de ver o exemplar.</p>
       </div>
       <form id="pq-form" novalidate>
         <fieldset class="pq-tipo"><legend>O que você procura? *</legend>
@@ -200,11 +201,13 @@ def page(head, nav, foot):
         <div class="f2"><label>Editora / edição / ano<input name="edicao" maxlength="120" placeholder="ex.: Atual Editora, 8ª edição, 2004"></label><label>Precisa ser essa edição?<select name="exata"><option>Tanto faz a edição</option><option>Prefiro essa edição</option><option>Só serve essa edição</option></select></label></div>
         <label>Mais detalhes<textarea name="obs" rows="3" maxlength="600" placeholder="Volume, ISBN, estado aceitável (pode ter grifos?), outros livros que você procura…"></textarea></label>
         <div class="f2"><label>Quanto pretende pagar (até)<input name="preco" inputmode="decimal" maxlength="10" placeholder="opcional"></label><label>Seu nome *<input name="nome" autocomplete="name" maxlength="100"></label></div>
+        <label>WhatsApp ou e-mail para eu te avisar *<input name="contato" autocomplete="tel" maxlength="120" placeholder="(21) 99999-9999 ou seu@email.com"></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <label class="ck"><input type="checkbox" name="fotos"> Tenho foto da capa ou da edição para mostrar</label>
         <p class="co-msg" id="pq-msg" role="alert" hidden></p>
-        <button class="btn wabtn" type="submit">Enviar pelo WhatsApp</button>
-        <p class="co-note">A mensagem chega pronta no meu WhatsApp. Se tiver fotos, é só anexar na mesma conversa logo depois.</p>
-        <p class="co-done" id="pq-done" hidden>O WhatsApp não abriu? <a id="pq-go" href="#" target="_blank" rel="noopener">Toque aqui para abrir com a mensagem</a>.</p>
+        <button class="btn" type="submit">Enviar pedido de busca</button>
+        <p class="co-note">Seu pedido chega para mim por e-mail. Eu te respondo pelo contato que você informou.</p>
+        <p class="co-done" id="pq-done" hidden>Pedido enviado! Assim que eu encontrar o livro, te aviso com fotos e preço.</p>
       </form>
     </div>
   </div>
@@ -254,28 +257,29 @@ def product_page(b, head, nav, foot):
     act = ('<span class="soldtag" style="position:static">Vendido</span>' if sold else
            (f'<a class="btn big" href="/livros/#combos">Vendido só no combo · ver combo</a>' if b.get("so_combo") else
             f'<button type="button" class="btn add big" aria-pressed="false" data-k="{b["slug"]}">+ Adicionar ao pedido</button>'))
+    if sold: combo = None
     combotxt = (f'<p class="combo-note">{"Vendido só junto, no" if b.get("so_combo") else "Faz parte do"} <b>{e(combo["nome"])}</b>: os {len(combo["itens"])} por {preco(combo["preco"])}. '
                 f'<a href="/livros/#combos">Ver o combo</a></p>' if combo else "")
     return head(f"{b['titulo']} – {b['autor']} (usado) | Livros Rielson Fragoso",
-                (b["desc"] or f"{b['titulo']}, de {b['autor']}. Livro usado") + f" Preço: {preco(b['preco'])}. Frete fixo R$ 20, grátis a partir de R$ 100.",
+                (b["desc"] or f"{b['titulo']}, de {b['autor']}. Livro usado") + (" Exemplar já vendido: veja os livros disponíveis ou peça uma busca." if sold else f" Preço: {preco(b['preco'])}. Frete fixo R$ 20, grátis a partir de R$ 100 (até 2 kg)."),
                 f"/livros/{b['slug']}/", og=f"livros/img/{b['foto']}.jpg", extra_css=CSS) + nav("/livros/") + f'''
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{"" if sold else f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'}
 <main>
 <section style="padding-top:clamp(24px,5vw,48px)">
   <div class="wrap">
     <p class="crumb"><a href="/livros/">Livros usados</a> › {e(b["cat"])}</p>
-    {'<p class="soldbox"><b>Este exemplar já foi vendido.</b> <a href="/livros/#catalogo">Veja os livros disponíveis</a></p>' if sold else ''}
+    {'<p class="soldbox"><b>Este exemplar já foi vendido.</b> <a href="/livros/#catalogo">Veja os livros disponíveis</a> ou <a href="/livros/#procuro">peça uma busca deste título</a>.</p>' if sold else ''}
     <div class="prod{' sold' if sold else ''}">
       <img src="/livros/img/{b["foto"]}.jpg" alt="Foto do exemplar de {e(b["titulo"])}, de {e(b["autor"])}" width="900" height="1200">
       <div class="stack" style="gap:14px">
         <h1 class="ptitle">{e(b["titulo"])}</h1>
         <p class="au" style="font-size:1.1rem">{e(b["autor"])}</p>
-        <p class="pprice">{preco(b["preco"])}</p>
+        {'' if sold else f'<p class="pprice">{preco(b["preco"])}</p>'}
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">{act}{vbtn}</div>
         {combotxt}
         {f'<p>{e(b["desc"])}</p>' if b["desc"] else ''}
         <dl class="specs">{dl}</dl>
-        <p class="note">Frete fixo de R$ 20 para todo o Brasil; grátis a partir de R$ 100 em livros. Pagamento via Pix, combinado pelo WhatsApp ao finalizar o pedido. Envio pelos Correios em até 2 dias úteis após a confirmação do pagamento.</p>
+        <p class="note">Frete fixo de R$ 20 para todo o Brasil; grátis a partir de R$ 100 em livros para pedidos de até 2 kg (acima disso, o frete é calculado pelos Correios e informado antes do pagamento). Pagamento via Pix, combinado pelo WhatsApp ao finalizar o pedido. Envio pelos Correios em até 2 dias úteis após a confirmação do pagamento.</p>
         <p><a href="/livros/#catalogo">← Ver todos os livros</a></p>
       </div>
     </div>

@@ -1,5 +1,4 @@
 <meta name="robots" content="noindex">
-
 <div class="cart" id="cart" aria-live="polite"><span class="sum" id="csum"></span><span class="cbtns"><button type="button" class="clear" id="cclear">Limpar</button><button type="button" class="btn" id="copen">Finalizar pedido</button></span></div>
 <div class="co" id="checkout" role="dialog" aria-modal="true" aria-labelledby="co-title" hidden>
   <div class="co-box">
@@ -9,7 +8,7 @@
     <dl class="co-tot"><dt>Subtotal dos livros</dt><dd id="co-sub"></dd><dt id="co-dl" hidden>Descontos</dt><dd id="co-desc" class="disc" hidden></dd><dt>Frete</dt><dd id="co-fr"></dd><dt class="big">Total</dt><dd class="big" id="co-tot"></dd></dl>
     <p class="co-hint" id="co-hint"></p>
     <p class="co-bulk" id="co-bulk" hidden>🎉 10 livros ou mais: o seu pedido já vai com o pedido de <b>desconto especial</b>. A gente acerta o valor final no WhatsApp.</p>
-    <p class="co-note">Frete fixo de R$ 20 para todo o Brasil. Grátis para compras a partir de R$ 100 (valor dos livros já com descontos). Envio em até 2 dias úteis após a confirmação do pagamento.</p>
+    <p class="co-note">Frete fixo de R$ 20 para todo o Brasil. Grátis para compras a partir de R$ 100 (valor dos livros já com descontos) em pedidos de até 2 kg; acima de 2 kg, o frete é calculado pelos Correios e informado no WhatsApp antes do pagamento. Envio em até 2 dias úteis após a confirmação do pagamento.</p>
     <form id="co-form" novalidate>
       <h3>Dados para envio pelos Correios</h3>
       <label>Nome completo *<input name="nome" autocomplete="name" maxlength="100"></label>
@@ -31,9 +30,9 @@
 <div class="co" id="lote-box" role="dialog" aria-modal="true" aria-labelledby="lote-title" hidden>
   <div class="co-box">
     <div class="co-head"><h2 id="lote-title">Proposta pelo lote inteiro</h2><button type="button" class="co-x" id="lote-close" aria-label="Fechar">✕</button></div>
-    <p class="co-note" style="font-size:.95rem">Confira todos os livros disponíveis e quanto o lote sai hoje, já com combos, promoção e frete grátis. Depois é só enviar a sua proposta pelo WhatsApp.</p>
+    <p class="co-note" style="font-size:.95rem">Confira todos os livros disponíveis e quanto o lote sai hoje, já com combos e promoção (o frete do lote é calculado à parte). Depois é só enviar a sua proposta pelo WhatsApp.</p>
     <ul class="co-items lote-items" id="lote-items"></ul>
-    <dl class="co-tot"><dt>Soma dos preços individuais</dt><dd id="lt-sub"></dd><dt>Descontos de combo</dt><dd id="lt-cb" class="disc"></dd><dt id="lt-pl">Promoção</dt><dd id="lt-pq" class="disc"></dd><dt>Frete</dt><dd>Grátis</dd><dt class="big">Lote pelas condições do site</dt><dd class="big" id="lt-tot"></dd></dl>
+    <dl class="co-tot"><dt>Soma dos preços individuais</dt><dd id="lt-sub"></dd><dt>Descontos de combo</dt><dd id="lt-cb" class="disc"></dd><dt id="lt-pl">Promoção</dt><dd id="lt-pq" class="disc"></dd><dt>Frete</dt><dd>À parte (calculado)</dd><dt class="big">Lote pelas condições do site</dt><dd class="big" id="lt-tot"></dd></dl>
     <form id="lote-form" novalidate>
       <h3>Sua proposta</h3>
       <label>Seu nome *<input name="nome" autocomplete="name" maxlength="100"></label>

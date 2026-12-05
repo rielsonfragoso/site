@@ -39,7 +39,7 @@ def trocas(head, nav, foot):
 <h2>Livros usados</h2>
 <ul>
 <li><b>Estado do livro:</b> todos os livros são usados. As fotos e os vídeos mostram o exemplar real que você vai receber, e marcas de uso, grifos ou anotações são informados.</li>
-<li><b>Envio:</b> pelos Correios, em até 2 dias úteis após a confirmação do pagamento. Frete fixo de R$ 20 para todo o Brasil e grátis a partir de R$ 100 em livros. Você recebe o código de rastreio pelo WhatsApp.</li>
+<li><b>Envio:</b> pelos Correios, em até 2 dias úteis após a confirmação do pagamento. Frete fixo de R$ 20 para todo o Brasil e grátis a partir de R$ 100 em livros para pedidos de até 2 kg. Pedidos acima de 2 kg têm o frete calculado pelos Correios para o seu CEP, informado pelo WhatsApp antes do pagamento. Você recebe o código de rastreio pelo WhatsApp.</li>
 <li><b>Direito de arrependimento:</b> como a compra é feita à distância, você pode desistir em até 7 dias corridos após receber o livro (art. 49 do Código de Defesa do Consumidor). Avise pelo WhatsApp ou e-mail, devolva o livro no mesmo estado em que recebeu e o valor pago, incluindo o frete, é devolvido via Pix.</li>
 <li><b>Problema no pedido:</b> se o livro chegar avariado no transporte ou diferente do anunciado, avise em até 7 dias com fotos. Fazemos a troca, quando houver outro exemplar, ou devolvemos o valor.</li>
 <li><b>Extravio:</b> se o pacote se perder nos Correios, reenviamos (havendo exemplar) ou devolvemos o valor integral.</li>

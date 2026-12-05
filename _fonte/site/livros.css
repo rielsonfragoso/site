@@ -68,7 +68,7 @@ body.co-open{overflow:hidden}
 .wa{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#1FA855;color:#fff;text-decoration:none}
 .wa svg{width:19px;height:19px}
 .book.sold{opacity:.55}
-.book.sold .pr{text-decoration:line-through}
+.book.sold .pr{font-size:.95rem;color:var(--muted)}
 .soldtag{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font:700 .75rem var(--display);padding:4px 10px;border-radius:999px}
 .book .ph{position:relative}
 .cart{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--navy);color:var(--chalk);border-top:3px solid var(--yellow);
