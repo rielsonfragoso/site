@@ -278,7 +278,7 @@ label .co-hint{display:block;font-family:var(--body);font-weight:400;font-size:.
 <div class="co" id="lote-box" role="dialog" aria-modal="true" aria-labelledby="lote-title" hidden>
   <div class="co-box">
     <div class="co-head"><h2 id="lote-title">Proposta pelo lote inteiro</h2><button type="button" class="co-x" id="lote-close" aria-label="Fechar">✕</button></div>
-    <p class="co-note" style="font-size:.95rem">Confira todos os livros disponíveis e quanto o lote sai hoje, já com combos e promoção (o frete do lote é calculado à parte). Depois é só enviar a sua proposta pelo WhatsApp.</p>
+    <p class="co-note" style="font-size:.95rem">Confira todos os livros disponíveis e quanto o lote sai hoje, já com o maior desconto disponível (combos ou promoção, que não se acumulam) (o frete do lote é calculado à parte). Depois é só enviar a sua proposta pelo WhatsApp.</p>
     <ul class="co-items lote-items" id="lote-items"></ul>
     <dl class="co-tot"><dt>Soma dos preços individuais</dt><dd id="lt-sub"></dd><dt>Descontos de combo</dt><dd id="lt-cb" class="disc"></dd><dt id="lt-pl">Promoção</dt><dd id="lt-pq" class="disc"></dd><dt>Frete</dt><dd>À parte (calculado)</dd><dt class="big">Lote pelas condições do site</dt><dd class="big" id="lt-tot"></dd></dl>
     <form id="lote-form" novalidate>
@@ -311,12 +311,14 @@ label .co-hint{display:block;font-family:var(--body);font-weight:400;font-size:.
     Object.keys(S).forEach(function(k){sub+=c(D[k].p)*S[k];n+=S[k];});
     C.forEach(function(cb){var sets=Math.min.apply(null,cb.itens.map(function(k){return S[k]||0;}));
       if(sets>0){var soma=cb.itens.reduce(function(s,k){return s+c(D[k].p);},0);var d=(soma-c(cb.p))*sets;desc+=d;cd.push({nome:cb.nome,sets:sets,d:d});}});
-    // promoção por quantidade, cumulativa com os combos: 10% a partir de 3 livros, 20% a partir de 10
-    var pct=n>=10?20:(n>=3?10:0), dq=Math.round((sub-desc)*pct/100);
+    // promoção por quantidade (10% a partir de 3 livros, 20% a partir de 10) NÃO se acumula com os combos:
+    // vale só o que der o maior desconto
+    var pct=n>=10?20:(n>=3?10:0), dq=Math.round(sub*pct/100), regra='';
+    if(desc>0&&pct>0){ if(desc>=dq){regra='combo';pct=0;dq=0;} else {regra='qtd';desc=0;cd=[];} }
     // frete: R$ 20 fixo, grátis a partir de R$ 100 só para pedidos de até 2 kg; acima de 2 kg o frete é calculado pelos Correios
     var g=0; Object.keys(S).forEach(function(k){g+=(D[k].g||300)*S[k];});
     var liq=sub-desc-dq, pesado=g>PMAX, fr=pesado?-1:((n&&liq<FG)?FRETE:0);
-    return{sub:sub,desc:desc,cd:cd,pct:pct,dq:dq,liq:liq,fr:fr,tot:liq+Math.max(fr,0),n:n,g:g,pesado:pesado};
+    return{sub:sub,desc:desc,cd:cd,pct:pct,dq:dq,regra:regra,liq:liq,fr:fr,tot:liq+Math.max(fr,0),n:n,g:g,pesado:pesado};
   }
   // livros vendidos só em combo: ficam no pedido apenas com o combo completo
   function fixCombos(){C.forEach(function(cb){var sc=cb.itens.filter(function(k){return D[k]&&D[k].sc;});if(!sc.length)return;
@@ -342,6 +344,7 @@ label .co-hint{display:block;font-family:var(--body);font-weight:400;font-size:.
     $('co-sub').textContent=brl(t.sub);
     var dl=[]; if(t.desc)dl.push('− '+brl(t.desc)+' ('+t.cd.map(function(x){return x.nome;}).join(', ')+')');
     if(t.dq)dl.push('− '+brl(t.dq)+' ('+t.pct+'% por levar '+t.n+' livros)');
+    if(t.regra)dl.push('Combos e promoção não se acumulam: aplicamos o maior desconto');
     $('co-dl').hidden=$('co-desc').hidden=!dl.length; $('co-desc').innerHTML=dl.map(esc).join('<br>');
     $('co-fr').textContent=t.n?(t.fr<0?'A calcular':(t.fr?brl(t.fr):'Grátis')):'–';
     $('co-tot').textContent=brl(t.tot)+(t.pesado?' + frete':'');
@@ -387,7 +390,7 @@ label .co-hint{display:block;font-family:var(--body);font-weight:400;font-size:.
         'Nome: '+f.nome.value.trim(),'Cidade: '+f.cidade.value.trim()+' / '+f.uf.value.trim().toUpperCase(),'',
         '*Lote:* todos os '+lt.n+' livros disponíveis no site ('+Object.keys(LOTE).length+' títulos)',
         'Soma dos preços individuais: '+brl(lt.sub),
-        'Com combos e promoção de '+lt.pct+'% (frete à parte): '+brl(lt.tot),'',
+        'Com o maior desconto disponível (combos ou promoção, não acumulam; frete à parte): '+brl(lt.tot),'',
         '*Minha oferta:* '+(isFinite(ov)&&ov>0?brl(Math.round(ov*100)):'quero conversar sobre o valor')];
       if(f.obs.value.trim())L.push('Mensagem: '+f.obs.value.trim());
       L.push('','Gostaria de fazer uma oferta pelo lote inteiro de livros.');
@@ -464,6 +467,7 @@ label .co-hint{display:block;font-family:var(--body);font-weight:400;font-size:.
     if(!t.desc&&!t.dq)L.push('Descontos: nenhum');
     if(t.desc)L.push('Desconto de combo: − '+brl(t.desc)+' ('+t.cd.map(function(x){return x.nome+(x.sets>1?' x'+x.sets:'');}).join(', ')+')');
     if(t.dq)L.push('Promoção '+t.pct+'% ('+t.n+' livros): − '+brl(t.dq));
+    if(t.regra)L.push('(Combos e promoção não se acumulam: aplicado o maior desconto)');
     if(t.pesado)L.push('Frete: a calcular (pedido acima de 2 kg)','*Total dos livros: '+brl(t.tot)+' + frete*');
     else L.push('Frete: '+(t.fr?brl(t.fr):'grátis'),'*Total: '+brl(t.tot)+'*');
     // pacote: livros deitados e empilhados -> soma das alturas, maior largura, maior comprimento, +0,5 cm em cada medida
