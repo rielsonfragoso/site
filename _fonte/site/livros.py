@@ -131,7 +131,7 @@ def page(head, nav, foot):
   <div class="wrap stack" style="gap:16px">
     <div class="info">
       <div><b>Como comprar</b>1. Toque em “+ Pedido” nos livros que quiser. 2. Toque em “Finalizar pedido” e preencha os dados de envio. 3. O pedido chega no meu WhatsApp e eu envio a chave Pix. O pedido é confirmado após o pagamento.</div>
-      <div><b>Promoção</b><b style="display:inline">10% de desconto</b> levando 3 livros ou mais e <b style="display:inline">20%</b> levando 10 ou mais. Vale junto com os combos: o desconto é aplicado sobre o valor já com o preço de combo.</div>
+      <div><b>Promoção</b><b style="display:inline">10% de desconto</b> levando 3 itens ou mais e <b style="display:inline">20%</b> levando 10 ou mais. Cada livro avulso conta como 1 item, e cada combo também conta como 1 item. A promoção não se acumula com o desconto dos combos: o pedido aplica sozinho o que for maior.</div>
       <div><b>Frete</b>Frete fixo de <b style="display:inline">R$ 20</b> para todo o Brasil, pelos Correios. <b style="display:inline">Grátis</b> para compras a partir de R$ 100 (valor dos livros, já com descontos). <b style="display:inline">Envio em até 2 dias úteis</b> após a confirmação do pagamento.</div>
       <div><b>Livros usados, com transparência</b>Fotos reais de cada exemplar. Marcas de uso, grifos ou anotações são informados na descrição. Ficou em dúvida sobre o estado de um livro? Pergunte ao finalizar o pedido.</div>
     </div>
