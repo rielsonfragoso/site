@@ -60,7 +60,7 @@ LIVROS = [
       desc="Tudo sobre a mais importante descoberta científica de todos os tempos, pelo autor de O Último Teorema de Fermat e O Livro dos Códigos.", video="https://youtube.com/shorts/4m-eMMlzePw", video_t=100, medidas="3 x 16 x 23", peso=790),
     B("O Universo numa Casca de Noz", "Stephen Hawking", 19.90, 1, CIENCIA, "hawking-casca-de-noz", editora="ARX",
       desc="Stephen Hawking apresenta, com muitas ilustrações, as grandes ideias da física moderna: relatividade, buracos negros, tempo e o universo.", video="https://youtube.com/shorts/4m-eMMlzePw", video_t=118, medidas="2 x 19 x 24", peso=630),
-    B("\"Está a Brincar, Sr. Feynman!\" · Retrato de um Físico Enquanto Homem", "Richard P. Feynman", 21.90, 1, CIENCIA, "feynman-esta-a-brincar", idioma="Português de Portugal", editora="Gradiva", slug="esta-a-brincar-sr-feynman-gradiva",
+    B("\"Está a Brincar, Sr. Feynman!\" · Retrato de um Físico Enquanto Homem", "Richard P. Feynman", 21.90, 0, CIENCIA, "feynman-esta-a-brincar", vendido=True, idioma="Português de Portugal", editora="Gradiva", slug="esta-a-brincar-sr-feynman-gradiva",
       cond="capa com vincos, rachaduras na plastificação e bordas gastas; páginas amareladas pelo tempo, sem rasgos",
       desc="A versão portuguesa (de Portugal) de Surely You're Joking, Mr. Feynman!: as histórias mais divertidas da vida do físico, de cofres arrombados em Los Alamos ao bongô e ao Prêmio Nobel.", video="https://youtube.com/shorts/rPelUhuLEj0", video_t=4, medidas="2 x 13,5 x 21", peso=350),
     B("The Character of Physical Law", "Richard Feynman", 24.90, 1, CIENCIA, "feynman-character", idioma="Inglês",
