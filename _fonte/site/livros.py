@@ -102,6 +102,7 @@ def checkout_js():
 
 def page(head, nav, foot):
     n_disp = sum(1 for b in LIVROS if disp(b))
+    n_vend = sum(1 for b in LIVROS if not disp(b))
     chips = '<button type="button" aria-pressed="true" data-f="*">Todos</button>' + "".join(
         f'<button type="button" aria-pressed="false" data-f="{e(c)}">{e(c)}</button>' for c in CATS if any(b["cat"] == c for b in LIVROS))
     langs = sorted({b["idioma"] for b in LIVROS}, key=lambda x: (x != "Português", x))
@@ -121,7 +122,7 @@ def page(head, nav, foot):
       <span class="eyebrow">Livros usados · Ilha do Governador, RJ</span>
       <h1>Livros usados, preços acessíveis e oportunidades de leitura</h1>
       <p class="lead">Os livros são usados e, por isso, custam menos do que exemplares novos. Todas as fotos são dos exemplares reais. Monte seu pedido, preencha os dados de envio e finalize pelo WhatsApp.</p>
-      <div class="facts"><span>{n_disp} títulos disponíveis</span><span>Frete fixo de R$ 20 para todo o Brasil</span><span>Frete grátis a partir de R$ 100 (até 2 kg)</span><span>Envio em até 2 dias úteis após o pagamento</span><span>3 livros ou mais: 10% off</span><span>10 livros ou mais: 20% off</span></div>
+      <div class="facts"><span>{n_disp} títulos disponíveis</span><span>Frete fixo de R$ 20 para todo o Brasil</span><span>Frete grátis a partir de R$ 100 (até 2 kg)</span><span>Envio em até 2 dias úteis após o pagamento</span><span>3 itens ou mais: 10% off</span><span>10 itens ou mais: 20% off</span></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#catalogo">Montar meu pedido ↓</a><a class="btn line" href="#procuro">Procuro um livro</a></div>
     </div>
     <img src="/livros/img/capa.jpg" alt="Rielson ao lado de uma pilha de livros de matemática e física" width="1400" height="788">
@@ -144,7 +145,7 @@ def page(head, nav, foot):
     <span class="eyebrow">Destaque</span>
     <h2>{e(CIENCIA)}</h2>
     <p class="lead" style="font-size:1rem">Heisenberg, Weinberg, Schrödinger, Simon Singh, Stephen Hawking e Feynman. Vários em inglês, na edição original.</p>
-    <div class="books">{destaque}</div>
+    <div class="books compact">{destaque}</div>
   </div>
 </section>
 <section id="combos" style="padding-top:12px;padding-bottom:20px;scroll-margin-top:80px">
@@ -173,10 +174,21 @@ def page(head, nav, foot):
     <div class="tools">
       <label class="search"><span class="sr">Buscar por título ou autor</span><input type="search" id="q" placeholder="Buscar por título ou autor" autocomplete="off"></label>
       <label class="langsel"><span class="sr">Idioma</span><select id="lang">{lopts}</select></label>
+      <div class="vsel" role="group" aria-label="Modo de exibição do catálogo">
+        <button type="button" data-v="grade" aria-pressed="true" title="Grade com fotos"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>Grade</button>
+        <button type="button" data-v="lista" aria-pressed="false" title="Lista compacta"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="2.5" rx="1"/><rect x="1" y="6.75" width="14" height="2.5" rx="1"/><rect x="1" y="11.5" width="14" height="2.5" rx="1"/></svg>Lista</button>
+      </div>
     </div>
     <div class="filters" role="group" aria-label="Filtrar por categoria">{chips}</div>
     <p class="none" id="none" hidden>Nenhum livro encontrado com esses filtros.</p>
-    <div class="books" id="todos">{todos}</div>
+    <div class="books compact hide-sold" id="todos">{todos}</div>
+    <button type="button" class="btn line soldbtn" id="soldbtn" aria-expanded="false">Ver também os {n_vend} livros já vendidos</button>
+    <script>(function(){{var box=document.getElementById('todos'),bs=document.querySelectorAll('.vsel button');
+      function set(v){{box.classList.toggle('list',v==='lista');box.classList.toggle('compact',v!=='lista');
+        [].forEach.call(bs,function(b){{b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false');}});try{{localStorage.setItem('livros-view',v);}}catch(e){{}}}}
+      [].forEach.call(bs,function(b){{b.addEventListener('click',function(){{set(b.dataset.v);}});}});
+      var sb=document.getElementById('soldbtn');sb.addEventListener('click',function(){{var h=box.classList.toggle('hide-sold');sb.setAttribute('aria-expanded',h?'false':'true');sb.textContent=h?'Ver também os {n_vend} livros já vendidos':'Esconder os livros já vendidos';}});
+      var v=null;try{{v=localStorage.getItem('livros-view');}}catch(e){{}} if(v==='lista')set('lista');}})();</script>
     <p class="meta" style="color:var(--muted)">Algumas fotos mostram mais de um livro da mesma coleção; o preço é de cada título.</p>
     <h2 style="margin-top:12px">Veja os livros no vídeo</h2>
     <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{VIDEO_ID}" title="Vídeo mostrando livros à venda" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
