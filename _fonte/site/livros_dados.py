@@ -118,6 +118,18 @@ LIVROS = [
     B("Cálculo · Volume 2", "George B. Thomas Jr.", 19.90, 0, "Graduação", "thomas-vol2", medidas="2 x 14 x 20,5", peso=325, video="https://youtube.com/shorts/YmPUQ7VMII8", video_t=84, vendido=True),
     B("Cálculo · Volume 3", "George B. Thomas Jr.", 19.90, 0, "Graduação", "thomas-vol3", medidas="2,5 x 14 x 21", peso=330, video="https://youtube.com/shorts/YmPUQ7VMII8", video_t=113, vendido=True),
     B("Matemática para os Cursos de Economia, Administração e Ciências Contábeis · Vol. 1", "Medeiros", 19.90, 1, "Graduação", "medeiros-vol1", editora="Atlas · 3ª edição", medidas="1,5 x 15 x 21", peso=370, video="https://youtube.com/shorts/YmPUQ7VMII8", video_t=1),
+    B("Fundamentos de Matemática Elementar · Coleção completa (10 volumes)", "Gelson Iezzi, Osvaldo Dolce, Carlos Murakami, Samuel Hazzan e outros", 399.90, 1, "Coleções clássicas", "fme-colecao-anos-70",
+      editora="Atual Editora · edições antigas (anos 70 e 80)", slug="fme-colecao-completa-10-volumes-antiga", peso=2500,  # peso estimado (balança quebrada): ~250 g por volume, com base nos FME antigos já vendidos
+      cond="coleção completa, os 10 volumes encapados com plástico transparente; capas com marcas de uso e lombadas gastas; páginas amareladas pelo tempo, algumas com manchas nas bordas, mas inteiras",
+      desc="A coleção clássica do Gelson Iezzi e equipe, completa, nas edições antigas com as capas de retratos de matemáticos: conjuntos e funções, logaritmos, trigonometria, sequências e matrizes, combinatória e probabilidade, complexos e polinômios, geometria analítica, limites e derivadas, geometria plana e geometria espacial. Referência para vestibulares, concursos militares e olimpíadas. Vendida só completa."),
+    B("Tópicos de Física 2 · Termologia, Ondulatória e Óptica", "Gualter, Newton e Helou", 49.90, 1, "Ensino médio", "topicos-fisica-2-2007",
+      editora="Saraiva · Livro do Professor", slug="topicos-de-fisica-2-saraiva-professor", peso=1100,  # peso estimado (balança quebrada)
+      cond="bom estado; edição do professor, com o Manual do Professor no final e a etiqueta de venda proibida na capa; não acompanha o CD citado na capa",
+      desc="O volume 2 do Tópicos de Física: termologia, ondulatória e óptica, com teoria completa e milhares de exercícios em níveis, de exames e vestibulares. Esta edição do professor traz o Manual do Professor no final."),
+    B("Tópicos de Física 3 · Eletricidade, Física Moderna e Análise Dimensional", "Gualter, Newton e Helou", 49.90, 1, "Ensino médio", "topicos-fisica-3-2007",
+      editora="Saraiva · 17ª edição reformulada (2007) · Livro do Professor", slug="topicos-de-fisica-3-saraiva-professor", peso=1100,  # peso estimado (balança quebrada)
+      cond="bom estado; edição do professor, com o Manual do Professor no final e a etiqueta de venda proibida na capa; não acompanha o CD citado na capa",
+      desc="O volume 3 do Tópicos de Física: eletricidade, física moderna e análise dimensional, com teoria completa e milhares de exercícios em níveis, de exames e vestibulares. Esta edição do professor traz o Manual do Professor no final."),
     B("Fundamentos de Matemática Elementar 1 · Conjuntos e Funções", "Gelson Iezzi e Carlos Murakami", 49.90, 1, "Ensino médio", "fme-1-atual", editora="Atual Editora · edição dos anos 90", slug="fme-1-conjuntos-funcoes-atual-ex2",
       cond="bom estado; capa com leve amarelado e pequenas marcas de uso nas bordas",
       desc="Volume 1: conjuntos, conjuntos numéricos, relações e funções (afim, quadrática, modular, composta e inversa). Coleção de referência para vestibulares, concursos militares e olimpíadas, com teoria e muitos exercícios.", video="https://youtube.com/shorts/TwsQHmL1E8o", video_t=4, medidas="2 x 15 x 21", peso=418),
