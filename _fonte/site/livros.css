@@ -196,3 +196,5 @@ label .co-hint{display:block;font-family:var(--body);font-weight:400;font-size:.
 .books.hide-sold .book.sold{display:none}
 .soldbtn{align-self:flex-start}
 @media (max-width:560px){.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.filters button{flex:none}}
+
+.p27{display:none}html.promo27 .p26{display:none}html.promo27 .p27{display:inline}

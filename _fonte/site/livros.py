@@ -115,6 +115,7 @@ def page(head, nav, foot):
     return head("Livros usados à venda · Ciência, Literatura e Matemática | Rielson Fragoso",
                 f"Livros usados com preços acessíveis: Heisenberg, Weinberg, Schrödinger, Hawking, Shakespeare, Feynman e livros de matemática. Fotos reais, frete fixo de R$ 20 e grátis a partir de R$ 100 (pedidos até 2 kg).",
                 "/livros/", og="livros/img/capa.jpg", extra_css=CSS) + nav("/livros/") + f'''
+<script>if(Date.now()>=Date.parse('2027-01-01T00:00:00-03:00'))document.documentElement.classList.add('promo27');</script>
 <main>
 <section class="board phero">
   <div class="wrap lhero">
@@ -122,7 +123,7 @@ def page(head, nav, foot):
       <span class="eyebrow">Livros usados · Ilha do Governador, RJ</span>
       <h1>Livros usados, preços acessíveis e oportunidades de leitura</h1>
       <p class="lead">Os livros são usados e, por isso, custam menos do que exemplares novos. Todas as fotos são dos exemplares reais. Monte seu pedido, preencha os dados de envio e finalize pelo WhatsApp.</p>
-      <div class="facts"><span>{n_disp} títulos disponíveis</span><span>Frete fixo de R$ 20 para todo o Brasil</span><span>Frete grátis a partir de R$ 100 (até 2 kg)</span><span>Envio em até 2 dias úteis após o pagamento</span><span>3 itens ou mais: 10% off</span><span>10 itens ou mais: 20% off</span></div>
+      <div class="facts"><span>{n_disp} títulos disponíveis</span><span>Frete fixo de R$ 20 para todo o Brasil</span><span>Frete grátis a partir de R$ 100 (até 2 kg)</span><span>Envio em até 2 dias úteis após o pagamento</span><span class="p26">3 itens ou mais: 10% off</span><span class="p26">10 itens ou mais: 20% off</span><span class="p27">5 itens ou mais: 10% off</span><span>Oferta pelo lote inteiro</span></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#catalogo">Montar meu pedido ↓</a><a class="btn line" href="#procuro">Procuro um livro</a></div>
     </div>
     <img src="/livros/img/capa.jpg" alt="Rielson ao lado de uma pilha de livros de matemática e física" width="1400" height="788">
@@ -132,7 +133,7 @@ def page(head, nav, foot):
   <div class="wrap stack" style="gap:16px">
     <div class="info">
       <div><b>Como comprar</b>1. Toque em “+ Pedido” nos livros que quiser. 2. Toque em “Finalizar pedido” e preencha os dados de envio. 3. O pedido chega no meu WhatsApp e eu envio a chave Pix. O pedido é confirmado após o pagamento.</div>
-      <div><b>Promoção</b><b style="display:inline">10% de desconto</b> levando 3 itens ou mais e <b style="display:inline">20%</b> levando 10 ou mais. Cada livro avulso conta como 1 item, e cada combo também conta como 1 item. A promoção não se acumula com o desconto dos combos: o pedido aplica sozinho o que for maior.</div>
+      <div><b>Promoção</b><span class="p26"><b style="display:inline">10% de desconto</b> levando 3 itens ou mais e <b style="display:inline">20%</b> levando 10 ou mais, até 31/12.</span><span class="p27"><b style="display:inline">10% de desconto</b> levando 5 itens ou mais.</span> Cada livro avulso conta como 1 item, e cada combo também conta como 1 item. A promoção não se acumula com o desconto dos combos: o pedido aplica sozinho o que for maior.</div>
       <div><b>Frete</b>Frete fixo de <b style="display:inline">R$ 20</b> para todo o Brasil, pelos Correios. <b style="display:inline">Grátis</b> para compras a partir de R$ 100 (valor dos livros, já com descontos). <b style="display:inline">Envio em até 2 dias úteis</b> após a confirmação do pagamento.</div>
       <div><b>Livros usados, com transparência</b>Fotos reais de cada exemplar. Marcas de uso, grifos ou anotações são informados na descrição. Ficou em dúvida sobre o estado de um livro? Pergunte ao finalizar o pedido.</div>
     </div>
