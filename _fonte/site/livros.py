@@ -49,6 +49,9 @@ def yt(link):
     m = re.search(r"(?:shorts/|youtu\.be/|v=|embed/)([A-Za-z0-9_-]{11})", link)
     return (m.group(1) if m else link.strip()), ("shorts/" in link)
 
+def mp4(v):
+    return bool(v) and v.split("#")[0].endswith(".mp4")
+
 def yt_url(b):
     vid, _ = yt(b["video"])
     return f"https://www.youtube.com/watch?v={vid}" + (f"&t={b['video_t']}s" if b.get("video_t") else "")
@@ -71,7 +74,7 @@ def card(b, i):
             f'<div class="bd"><span class="cat">{e(b["cat"])}</span><h3><a href="/livros/{b["slug"]}/">{e(b["titulo"])}</a></h3><p class="au">{e(b["autor"])}</p>'
             f'<p class="st">Usado{" · " + e(b["cond"]) if b["cond"] else ""}</p>'
             + (f'<a class="vlink" href="/livros/{b["slug"]}/#video">▶ Ver vídeo do exemplar</a>' if b["video"] else "")
-            + (f'<a class="vlink yt" href="{yt_url(b)}" target="_blank" rel="noopener" aria-label="Ver no YouTube">YouTube ↗</a>' if b["video"] else "")
+            + (f'<a class="vlink yt" href="{yt_url(b)}" target="_blank" rel="noopener" aria-label="Ver no YouTube">YouTube ↗</a>' if b["video"] and not mp4(b["video"]) else "")
             + f'<div class="row"><span class="pr">{"Já vendido" if sold else preco(b["preco"])}<small>{qtxt}</small></span><span class="acts">{act}</span></div></div></article>')
 
 def combo_card(c):
@@ -253,12 +256,20 @@ def product_page(b, head, nav, foot):
                                  {"@type": "PropertyValue", "name": "Idioma", "value": b["idioma"]}]}
     if b.get("peso"): ld["weight"] = {"@type": "QuantitativeValue", "value": b["peso"], "unitCode": "GRM"}
     if b["editora"]: ld["additionalProperty"].append({"@type": "PropertyValue", "name": "Editora/edição", "value": b["editora"]})
-    vid, vert = yt(b["video"] or (combo or {}).get("video", ""))
+    vsrc = b["video"] or (combo or {}).get("video", "")
+    local = mp4(vsrc)
+    vid, vert = (vsrc, True) if local else yt(vsrc)
     vstart = f"?start={b['video_t']}" if b["video"] and b.get("video_t") else ""
-    video = (f'<h2 id="video">Vídeo do exemplar real</h2><p class="note">Veja o estado do livro que você vai receber.</p>'
+    if local:
+        tfrag = f"#t={b['video_t']}" if b.get("video_t") else ""
+        poster = vsrc.rsplit(".", 1)[0] + ".jpg"
+        video = (f'<h2 id="video">Vídeo do exemplar real</h2><p class="note">Veja o estado do livro que você vai receber.</p>'
+                 f'<div class="video vert"><video src="{e(vsrc)}{tfrag}" poster="{e(poster)}" controls playsinline preload="metadata" title="Vídeo de {e(b["titulo"])}"></video></div>')
+    else:
+     video = (f'<h2 id="video">Vídeo do exemplar real</h2><p class="note">Veja o estado do livro que você vai receber.</p>'
              f'<div class="video{" vert" if vert else ""}"><iframe src="https://www.youtube-nocookie.com/embed/{e(vid)}{vstart}" title="Vídeo de {e(b["titulo"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'
              if vid else "")
-    vbtn = ('<a class="vlink big" href="#video">▶ Ver vídeo do exemplar</a>' + (f'<a class="vlink big yt" href="{yt_url(b)}" target="_blank" rel="noopener">Abrir no YouTube ↗</a>' if b["video"] else "")) if vid else ""
+    vbtn = ('<a class="vlink big" href="#video">▶ Ver vídeo do exemplar</a>' + (f'<a class="vlink big yt" href="{yt_url(b)}" target="_blank" rel="noopener">Abrir no YouTube ↗</a>' if b["video"] and not local else "")) if vid else ""
     rows = [("Autor", b["autor"]), ("Idioma", b["idioma"]), ("Categoria", b["cat"])]
     if b["editora"]: rows.append(("Editora / edição", b["editora"]))
     num = lambda x: f"{x:g}".replace(".", ",")

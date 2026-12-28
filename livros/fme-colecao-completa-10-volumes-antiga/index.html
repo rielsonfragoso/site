@@ -60,7 +60,7 @@ body.co-open{overflow:hidden}
 .facts{display:flex;flex-wrap:wrap;gap:8px}
 .facts span{background:color-mix(in srgb,var(--yellow) 18%,transparent);color:var(--chalk);border:1px solid color-mix(in srgb,var(--yellow) 60%,transparent);border-radius:999px;padding:5px 12px;font:600 .88rem var(--display)}
 .video{position:relative;aspect-ratio:16/9;max-width:860px;width:100%;border-radius:14px;overflow:hidden;background:#000}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}.video video{object-fit:contain;background:#000}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .filters button{font:600 .9rem var(--display);border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:7px 14px;cursor:pointer}
 .filters button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
@@ -284,7 +284,7 @@ label .co-hint{display:block;font-family:var(--body);font-weight:400;font-size:.
         <h1 class="ptitle">Fundamentos de Matemática Elementar · Coleção completa (10 volumes)</h1>
         <p class="au" style="font-size:1.1rem">Gelson Iezzi, Osvaldo Dolce, Carlos Murakami, Samuel Hazzan e outros</p>
         <p class="pprice">R$ 399,90</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button type="button" class="btn add big" aria-pressed="false" data-k="fme-colecao-completa-10-volumes-antiga">+ Adicionar ao pedido</button></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button type="button" class="btn add big" aria-pressed="false" data-k="fme-colecao-completa-10-volumes-antiga">+ Adicionar ao pedido</button><a class="vlink big" href="#video">▶ Ver vídeo do exemplar</a><a class="vlink big yt" href="https://www.youtube.com/watch?v=5-CZrXGENWA" target="_blank" rel="noopener">Abrir no YouTube ↗</a></div>
         
         <p>A coleção clássica do Gelson Iezzi e equipe, completa, nas edições antigas com as capas de retratos de matemáticos: conjuntos e funções, logaritmos, trigonometria, sequências e matrizes, combinatória e probabilidade, complexos e polinômios, geometria analítica, limites e derivadas, geometria plana e geometria espacial. Referência para vestibulares, concursos militares e olimpíadas. Vendida só completa.</p>
         <dl class="specs"><dt>Autor</dt><dd>Gelson Iezzi, Osvaldo Dolce, Carlos Murakami, Samuel Hazzan e outros</dd><dt>Idioma</dt><dd>Português</dd><dt>Categoria</dt><dd>Coleções clássicas</dd><dt>Editora / edição</dt><dd>Atual Editora · edições antigas (anos 70 e 80)</dd><dt>Peso</dt><dd>2500 g</dd><dt>Estado</dt><dd>Usado · coleção completa; 7 dos 10 volumes encapados com plástico transparente (os volumes 6, 7 e 8 estão sem plástico); capas com marcas de uso e lombadas gastas; páginas amareladas pelo tempo, algumas com manchas nas bordas, mas inteiras</dd><dt>Disponibilidade</dt><dd>1 exemplar</dd></dl>
@@ -292,7 +292,7 @@ label .co-hint{display:block;font-family:var(--body);font-weight:400;font-size:.
         <p><a href="/livros/#catalogo">← Ver todos os livros</a></p>
       </div>
     </div>
-    
+    <h2 id="video">Vídeo do exemplar real</h2><p class="note">Veja o estado do livro que você vai receber.</p><div class="video vert"><iframe src="https://www.youtube-nocookie.com/embed/5-CZrXGENWA" title="Vídeo de Fundamentos de Matemática Elementar · Coleção completa (10 volumes)" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
   </div>
 </section>
 </main>

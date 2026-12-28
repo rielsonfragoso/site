@@ -60,7 +60,7 @@ body.co-open{overflow:hidden}
 .facts{display:flex;flex-wrap:wrap;gap:8px}
 .facts span{background:color-mix(in srgb,var(--yellow) 18%,transparent);color:var(--chalk);border:1px solid color-mix(in srgb,var(--yellow) 60%,transparent);border-radius:999px;padding:5px 12px;font:600 .88rem var(--display)}
 .video{position:relative;aspect-ratio:16/9;max-width:860px;width:100%;border-radius:14px;overflow:hidden;background:#000}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}.video video{object-fit:contain;background:#000}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .filters button{font:600 .9rem var(--display);border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:7px 14px;cursor:pointer}
 .filters button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
@@ -284,7 +284,7 @@ label .co-hint{display:block;font-family:var(--body);font-weight:400;font-size:.
         <h1 class="ptitle">LISA · Biblioteca da Matemática Moderna · Coleção completa (5 volumes)</h1>
         <p class="au" style="font-size:1.1rem">Antônio Marmo de Oliveira e Agostinho Silva</p>
         <p class="pprice">R$ 199,90</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button type="button" class="btn add big" aria-pressed="false" data-k="lisa-biblioteca-da-matematica-moderna-5-volumes">+ Adicionar ao pedido</button></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button type="button" class="btn add big" aria-pressed="false" data-k="lisa-biblioteca-da-matematica-moderna-5-volumes">+ Adicionar ao pedido</button><a class="vlink big" href="#video">▶ Ver vídeo do exemplar</a></div>
         
         <p>Uma verdadeira enciclopédia da matemática da época da Matemática Moderna, em 5 tomos com paginação contínua: aritmética, teoria dos conjuntos e geometria plana; álgebra elementar e estruturas matemáticas; álgebra linear e análise matemática; e um volume inteiro de exercícios, testes e problemas. Tem lições e exercícios, mas brilha como obra de consulta: ótima para professores e entusiastas da matemática, e com grande valor histórico. Vendida só completa.</p>
         <dl class="specs"><dt>Autor</dt><dd>Antônio Marmo de Oliveira e Agostinho Silva</dd><dt>Idioma</dt><dd>Português</dd><dt>Categoria</dt><dd>Coleções clássicas</dd><dt>Editora / edição</dt><dd>LISA · edição de 1968, capa dura</dd><dt>Peso</dt><dd>3000 g</dd><dt>Estado</dt><dd>Usado · coleção completa, capas duras azuis com desgaste nas pontas das lombadas; a lombada do volume 3 está mais desbotada e tem pequenos respingos de tinta branca; páginas marcadas pelo tempo (amareladas), todas completas</dd><dt>Disponibilidade</dt><dd>1 exemplar</dd></dl>
@@ -292,7 +292,7 @@ label .co-hint{display:block;font-family:var(--body);font-weight:400;font-size:.
         <p><a href="/livros/#catalogo">← Ver todos os livros</a></p>
       </div>
     </div>
-    
+    <h2 id="video">Vídeo do exemplar real</h2><p class="note">Veja o estado do livro que você vai receber.</p><div class="video vert"><video src="/livros/video/lisa-biblioteca-matematica-moderna.mp4" poster="/livros/video/lisa-biblioteca-matematica-moderna.jpg" controls playsinline preload="metadata" title="Vídeo de LISA · Biblioteca da Matemática Moderna · Coleção completa (5 volumes)"></video></div>
   </div>
 </section>
 </main>
