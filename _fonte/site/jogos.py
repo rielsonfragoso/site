@@ -80,6 +80,11 @@ def page(head, nav, foot):
     <h2>Já dá para jogar</h2>
     <p class="lead">Abertos para quem tem 16 anos ou mais e já verificou a idade no Roblox. A maioria das crianças ainda não consegue entrar.</p>
     <div class="games">{ab}</div>
+    <div class="note" id="idades">
+      <h3>Adolescentes e adultos também jogam</h3>
+      <p>As fases de matemática e lógica nasceram do que se pede a crianças do ensino fundamental 1, mas o interesse não tem idade. Se você gosta de xadrez, de raciocínio lógico ou de matemática, estes jogos também são para você, sozinho ou em família.</p>
+      <p>Isso vale ainda mais para o xadrez: dá para aprender do zero já adulto, estudar aberturas e defesas e disputar partidas com amigos. Por enquanto, o acesso no Roblox continua só para quem tem 16 anos ou mais.</p>
+    </div>
   </div>
 </section>
 
