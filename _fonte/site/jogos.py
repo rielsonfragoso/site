@@ -18,7 +18,7 @@ JOGOS = [
          desc="Pistas, tabuleiros, caminhos, combinações e jogos de estratégia. Cada caso se resolve pensando, não chutando."),
     dict(nome="Mercado dos Números", tema="Números e medidas", img="mercado-dos-numeros", lugar=103303184437834, aberto=False,
          desc="Balança, troco, relógio, contas, medidas e padrões, em barracas de feira com situações do dia a dia."),
-    dict(nome="Corrida do Shinpi", tema="Corrida em família · nome provisório", img="corrida-do-shinpi", lugar=86344658410386, aberto=False,
+    dict(nome="Corrida do Shinpi", tema="Corrida em família · nome provisório", img="corrida-do-shinpi-capa", lugar=86344658410386, aberto=False,
          desc="Corrida de obstáculos com perguntas nas portas. Cada pessoa escolhe o nível das suas perguntas, e assim adultos e crianças disputam juntos."),
 ]
 
